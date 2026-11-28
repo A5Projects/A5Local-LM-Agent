@@ -1,0 +1,24 @@
+# Template only. Replace the example paths; this file is not used by Local LM Agent.
+[mcp_servers.godot]
+command = 'C:\Program Files\nodejs\node.exe'
+args = ['D:\Tools\godot-mcp\build\index.js']
+cwd = 'D:\Projects\my-game'
+startup_timeout_sec = 25
+tool_timeout_sec = 60
+default_tools_approval_mode = "writes"
+
+[mcp_servers.godot.env]
+GODOT_PATH = 'D:\Tools\local-lm-agent\runtime\godot\bin\Godot_v4.7.2-stable_win64.exe'
+
+[mcp_servers.blender]
+command = 'D:\Tools\local-lm-agent\runtime\blender-mcp\venv\Scripts\mcp-for-blender.exe'
+enabled_tools = ["get_addon_status", "get_scene_info", "look", "execute_blender_code"]
+startup_timeout_sec = 25
+tool_timeout_sec = 70
+default_tools_approval_mode = "prompt"
+
+[mcp_servers.blender.env]
+BLENDER_HOST = "127.0.0.1"
+BLENDER_PORT = "19876"
+DISABLE_TELEMETRY = "true"
+BLENDER_MCP_SAFE_MODE = "1"

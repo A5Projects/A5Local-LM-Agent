@@ -1,0 +1,3 @@
+# Hash-addressed objects must be served byte-for-byte, including text payloads.
+objects/* binary
+*.zip binary

@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Local LM Agent</title>
+    <link rel="stylesheet" href="/styles.css?v=75" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <aside id="sidebar" class="sidebar">
+        <div class="brand-row">
+          <div class="brand-mark">A5</div>
+          <div>
+            <div class="brand-title">Local Agent</div>
+            <div class="brand-subtitle brand-status" title="Local agent and model server status">
+              <span id="appStateDot" class="status-dot checking"></span>
+              <span id="appStateText">Agent checking</span>
+              <span class="status-separator">/</span>
+              <span id="serverState">LM checking</span>
+            </div>
+          </div>
+          <button id="workspaceButton" class="icon-button" title="Workspaces" aria-label="Workspaces">
+            <svg viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          </button>
+          <button id="collapseSidebar" class="icon-button" title="Collapse sidebar" aria-label="Collapse sidebar">
+            <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+        </div>
+        <div class="workspace-switcher">
+          <select id="workspaceSelect" title="Active workspace"></select>
+        </div>
+
+        <div class="sidebar-section chats-section">
+          <div class="section-head">
+            <span>Chats</span>
+            <button id="newChat" class="icon-button small" title="New chat" aria-label="New chat">
+              <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+          <div id="chatList" class="chat-list"></div>
+        </div>
+
+        <div id="workspaceHeightResizer" class="sidebar-resizer" role="separator" aria-label="Resize workspace section"></div>
+
+        <div class="sidebar-section workspace-section">
+          <div class="section-head">
+            <button id="openWorkspaceFolder" class="section-title-button" type="button" title="Open workspace folder">Files</button>
+            <div class="head-actions">
+              <button id="toggleFileList" class="icon-button small" title="Collapse file list" aria-label="Collapse file list">
+                <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <label class="icon-button small" title="Upload files" aria-label="Upload files">
+                <input id="uploadInput" type="file" multiple hidden />
+                <svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>
+              </label>
+              <button id="summaryWorkspace" class="icon-button small" title="Workspace summary" aria-label="Workspace summary">
+                <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+              </button>
+              <button id="indexWorkspace" class="icon-button small" title="Refresh workspace index" aria-label="Refresh workspace index">
+                <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v6c0 1.7 3.1 3 7 3s7-1.3 7-3V5"/><path d="M5 11v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>
+              </button>
+              <label id="fileSortControl" class="icon-button small file-sort-control" title="Sort files: Name" aria-label="Sort workspace files">
+                <svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h7M4 17h4M17 5v14m0 0 3-3m-3 3-3-3"/></svg>
+                <select id="fileSort" aria-label="Sort workspace files">
+                  <option value="name">Name</option>
+                  <option value="date-desc">Newest</option>
+                  <option value="date-asc">Oldest</option>
+                  <option value="size-desc">Largest</option>
+                  <option value="size-asc">Smallest</option>
+                </select>
+              </label>
+              <button id="refreshTree" class="icon-button small" title="Refresh files" aria-label="Refresh files">
+                <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 11V5m0 6h-6"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="workspace-filter-row">
+            <div id="dropUpload" class="drop-upload" role="button" tabindex="0">Drop files</div>
+            <input id="fileSearch" class="search-input" placeholder="Find files" />
+          </div>
+          <div id="fileTree" class="file-tree"></div>
+        </div>
+      </aside>
+
+      <div id="leftResizer" class="pane-resizer left-resizer" role="separator" aria-label="Resize sidebar"></div>
+
+      <main class="main">
+        <header class="topbar">
+          <button id="showSidebar" class="icon-button hidden" title="Show sidebar" aria-label="Show sidebar">
+            <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+          <select id="modeSelect" class="mode-select"></select>
+          <select id="modelInput" class="model-input" title="Model"></select>
+          <div id="genericModelStatus" class="model-input generic-model-status hidden" role="status"></div>
+          <div class="model-controls">
+            <button id="refreshModels" class="icon-button" title="Refresh models from LM Studio" aria-label="Refresh models from LM Studio">
+              <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 11V5m0 6h-6"/></svg>
+            </button>
+            <button id="ejectModel" class="icon-button eject-button" title="Eject the selected LM Studio model" aria-label="Eject LM Studio model">
+              <svg viewBox="0 0 24 24"><path d="m12 3 8 12H4Z"/><path d="M4 19h16v2H4z"/></svg>
+            </button>
+            <label id="autoEjectLabel" class="auto-eject-toggle" title="Eject the LM Studio model after the entire run finishes. Applies to new runs.">
+              <input id="autoEjectModel" type="checkbox" aria-label="Auto-eject LM Studio model after each run" /> Auto
+            </label>
+          </div>
+          <div class="top-tool-toggles" aria-label="Agent capabilities">
+            <label class="top-tool-toggle" title="Web search: expose the selected search provider to the agent">
+              <input id="topAllowWebInput" type="checkbox" />
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>
+              <span>Web</span>
+            </label>
+            <label class="top-tool-toggle" title="Image tools: enable managed image folders, contact sheets, and verified batches">
+              <input id="topAllowImageToolsInput" type="checkbox" />
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M7 16l4-5 3 3 2-2 3 4"/><circle cx="9" cy="9" r="1"/></svg>
+              <span>Images</span>
+            </label>
+            <label class="top-tool-toggle" title="Video tools: local editing, rendering, and optional speech transcription">
+              <input id="topAllowVideoToolsInput" type="checkbox" disabled />
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="m15 10 6-3.5v11L15 14z"/></svg>
+              <span>Video</span>
+            </label>
+            <label class="top-tool-toggle" title="Browser: expose the isolated Playwright browser agent tools">
+              <input id="topAllowBrowserToolsInput" type="checkbox" />
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+              <span>Browser</span>
+            </label>
+          </div>
+          <button id="settingsButton" class="icon-button" title="Settings" aria-label="Settings">
+            <svg viewBox="0 0 24 24"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h2"/><path d="M10 17h10"/><circle cx="8" cy="17" r="2"/></svg>
+          </button>
+          <button id="appPowerButton" class="icon-button power-button" title="Agent status and power" aria-label="Agent status and power">
+            <svg viewBox="0 0 24 24"><path d="M12 2v10"/><path d="M6.3 5.7a8 8 0 1 0 11.4 0"/></svg>
+          </button>
+          <button id="showInspector" class="icon-button hidden" title="Show inspector" aria-label="Show inspector">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/></svg>
+          </button>
+        </header>
+
+        <section id="messages" class="messages"></section>
+
+        <div id="composerResizer" class="composer-resizer" role="separator" aria-orientation="horizontal" aria-label="Resize prompt area" aria-controls="composer" tabindex="0" title="Drag to resize prompt area; double-click to reset"></div>
+        <section id="composer" class="composer">
+          <div id="pendingNotice" class="pending-notice"></div>
+          <div id="contextBar" class="context-bar"></div>
+          <div id="activeSkillsBar" class="active-skills-bar" aria-label="Active chat skills"></div>
+          <div id="skillsPicker" class="skills-picker hidden" role="listbox" aria-label="Commands and skills"></div>
+          <div id="contextSuggestions" class="context-suggestions"></div>
+          <div id="queueStatus" class="queue-status"></div>
+          <div id="composerCommandStatus" class="queue-status" role="status"></div>
+          <div class="composer-row">
+            <label id="attachContextButton" class="icon-button attach-button" title="Attach files to this prompt" aria-label="Attach files to this prompt">
+              <input id="contextUploadInput" type="file" multiple hidden />
+              <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            </label>
+            <textarea id="messageInput" placeholder="Ask about the workspace"></textarea>
+            <button id="skillPickerButton" class="icon-button" type="button" title="Choose a skill" aria-label="Choose a skill"></button>
+            <button id="suggestContext" class="icon-button" title="Suggest context" aria-label="Suggest context">
+              <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+            <button id="composerToggle" class="icon-button" type="button" title="Collapse prompt area" aria-label="Collapse prompt area" aria-controls="composer" aria-expanded="true"></button>
+            <button id="sendButton" class="send-button" title="Enter: send&#10;Shift+Enter: new line&#10;Ctrl+Enter while running: queue next&#10;Click while running: stop" aria-label="Send">
+              <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+              <span class="send-tooltip">Enter sends<br />Shift+Enter newline<br />Ctrl+Enter queues</span>
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <div id="rightResizer" class="pane-resizer right-resizer" role="separator" aria-label="Resize inspector"></div>
+
+      <aside class="inspector">
+        <div class="tabs">
+          <button id="collapseInspector" class="tab-icon" title="Hide inspector" aria-label="Hide inspector">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/></svg>
+          </button>
+          <button class="tab active" data-tab="preview">Preview</button>
+          <button class="tab tab-icon" data-tab="images" title="Images" aria-label="Images">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 3 3 5-6 5 6"/></svg>
+          </button>
+          <button class="tab tab-icon" data-tab="video" title="Video" aria-label="Video">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="m15 10 6-3.5v11L15 14z"/></svg>
+          </button>
+          <button class="tab" data-tab="actions">Actions</button>
+          <button class="tab" data-tab="browser">Browser</button>
+          <button id="promptsTabButton" class="tab" data-tab="prompts" data-override-active="false">
+            <span>Prompts</span><span id="promptOverrideDot" class="prompt-override-dot hidden" aria-hidden="true"></span>
+          </button>
+          <button class="tab" data-tab="log">Log</button>
+          <button id="skillsTabButton" class="tab" data-tab="skills">Skills</button>
+        </div>
+        <div id="previewTab" class="tab-panel active">
+          <div id="filePreview" class="file-preview empty-state">No file selected</div>
+        </div>
+        <div id="videoTab" class="tab-panel video-panel">
+          <div class="video-toolbar">
+            <div class="video-modes" role="group" aria-label="Video workflow"><button id="videoModeRemotion" type="button" class="active" aria-pressed="true">Remotion</button><button id="videoModeEdit" type="button" aria-pressed="false">Edit</button></div>
+            <button id="videoRefresh" type="button" class="icon-button small" title="Refresh video jobs" aria-label="Refresh video jobs"></button>
+            <button id="videoSkill" type="button" class="icon-button small" title="Approve bundled local-video skill library" aria-label="Approve video skill"></button>
+          </div>
+          <div id="videoRuntimeStatus" class="muted" role="status"></div>
+          <div id="videoRemotionControls">
+            <div class="video-toolbar"><input id="videoProject" value="video-project" placeholder="Project folder" aria-label="Remotion project folder" title="Workspace-relative Remotion folder"/><button id="videoCreate" type="button" class="icon-button small" title="Create project" aria-label="Create project"></button><button id="videoPreview" type="button" class="icon-button small" title="Build preview and inspect compositions" aria-label="Build preview"></button></div>
+            <div class="video-toolbar"><input id="videoEntry" value="src/index.tsx" aria-label="Entry file" title="Entry file relative to project"/><select id="videoComposition" aria-label="Composition"><option value="">Composition</option></select></div>
+            <div class="video-toolbar"><input id="videoFrame" type="number" min="0" value="0" aria-label="Frame number" title="Frame number"/><button id="videoStill" type="button" class="icon-button small" title="Inspect frame" aria-label="Inspect frame"></button><button id="videoRender" type="button" class="icon-button small primary-button" title="Export MP4" aria-label="Export MP4"></button><a id="videoStudioLink" class="hidden" target="_blank" rel="noopener noreferrer">Open Studio</a></div>
+          </div>
+          <div id="videoEditControls" class="hidden">
+            <div class="video-toolbar"><select id="videoEditOperation" aria-label="Edit operation"><option value="trim">Trim / transcode</option><option value="concat">Join clips</option><option value="resize">Resize</option><option value="mute">Remove audio</option><option value="audio">Extract audio</option><option value="add_audio">Replace audio</option><option value="slideshow">Image slideshow</option><option value="subtitles">Burn subtitles</option></select><button id="videoProbe" class="icon-button small" type="button" title="Inspect media metadata" aria-label="Inspect media metadata"></button><button id="videoFrames" class="icon-button small" type="button" title="Inspect video frames" aria-label="Inspect video frames"></button></div>
+            <textarea id="videoInputs" rows="2" placeholder="Workspace input paths, one per line" aria-label="Media input paths"></textarea>
+            <div class="video-edit-numbers"><label>Start (s)<input id="videoStart" type="number" value="0" min="0" step="0.1"/></label><label>Duration (s)<input id="videoDuration" type="number" min="0.1" step="0.1"/></label><label>Width<input id="videoWidth" type="number" value="1280" min="16" step="2"/></label><label>Height<input id="videoHeight" type="number" value="720" min="16" step="2"/></label><label>FPS<input id="videoFps" type="number" value="30" min="1" max="120"/></label><label>Image (s)<input id="videoImageSeconds" type="number" value="3" min="0.1" step="0.1"/></label></div>
+            <button id="videoEdit" type="button" class="secondary-button compact-button">Export edit</button>
+            <button id="videoTranscribe" type="button" class="secondary-button compact-button" disabled title="Save a timestamped WebVTT transcript beside one input clip">Transcribe speech</button>
+          </div>
+          <input id="videoOutput" value="video-output.mp4" placeholder="Output path" aria-label="Workspace output path" title="Workspace output path; existing files use normal write confirmations"/>
+          <div id="videoStatus" role="status" class="muted"></div>
+          <progress id="videoProgress" value="0" max="1" class="hidden"></progress>
+          <div id="videoViewer"></div>
+          <div id="videoJobs" class="video-jobs"></div>
+        </div>
+        <div id="skillsTab" class="tab-panel skills-panel">
+          <div class="skills-toolbar">
+            <input id="skillSearch" type="search" placeholder="Find skills" aria-label="Find skills" />
+            <button id="skillRefresh" class="icon-button small" title="Refresh skill library" aria-label="Refresh skill library" type="button"></button>
+            <button id="skillImport" class="secondary-button compact-button" type="button">Import</button>
+          </div>
+          <div id="skillStatus" role="status" class="skill-status muted"></div>
+          <details class="skill-sources"><summary>Sources</summary><div id="skillSources"></div>
+            <div class="skills-toolbar"><input id="skillSourcePath" placeholder="Additional library folder" aria-label="Additional library folder" />
+              <button id="skillSourceBrowse" class="icon-button small" title="Choose library folder" aria-label="Choose library folder" type="button"></button>
+              <button id="skillSourceAdd" class="secondary-button compact-button" type="button">Add</button></div>
+          </details>
+          <div id="skillList" class="skill-list"></div>
+          <section id="skillDetail" class="skill-detail hidden"></section>
+        </div>
+        <div id="imagesTab" class="tab-panel images-panel">
+          <div class="images-control-strip">
+            <select id="imageSessionSelect" title="Managed image session"></select>
+            <input id="imageFolderPath" placeholder="Workspace image folder" title="Workspace-relative folder path" />
+            <select id="imageHandlingOverride" title="Handling for this session">
+              <option value="managed">Managed</option>
+              <option value="auto">Auto</option>
+              <option value="direct">Direct</option>
+            </select>
+            <select id="imageCompletionRule" title="How completion is verified">
+              <option value="matching_sidecar">Caption sidecars</option>
+              <option value="explicit_status">Task statuses</option>
+            </select>
+            <input id="imageSidecarExtension" value=".txt" title="Matching caption sidecar extension" aria-label="Sidecar extension" />
+            <button id="imageCreateSession" class="icon-button small primary-button" type="button" title="Open managed image folder" aria-label="Open managed image folder">
+              <svg viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 12v5M9.5 14.5h5"/></svg>
+            </button>
+            <button id="imageOpenTab" class="icon-button small" type="button" title="Open image viewer in a tab" aria-label="Open image viewer in a tab">
+              <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13v7H4V6h7"/></svg>
+            </button>
+          </div>
+          <div id="imageSessionEmpty" class="empty-state images-empty">Open an image folder from its context menu or enter a workspace-relative path.</div>
+          <div id="imageSessionContent" class="hidden">
+            <div class="images-session-summary">
+              <div id="imageSessionPath" class="images-folder-path"></div>
+              <div id="imageCounts" class="image-count-grid"></div>
+            </div>
+            <div class="images-toolbar">
+              <select id="imageFilter" title="Filter manifest">
+                <option value="">All</option>
+                <option value="pending">Pending</option>
+                <option value="active">Active</option>
+                <option value="complete">Completed</option>
+                <option value="missing">Missing</option>
+                <option value="skipped">Skipped</option>
+                <option value="conflict">Conflicts</option>
+                <option value="error">Errors</option>
+              </select>
+              <button id="imageRescan" class="secondary-button compact-button" type="button">Rescan</button>
+              <button id="imageContactSheet" class="secondary-button compact-button" type="button">Sheet</button>
+            </div>
+            <div id="imageGallery" class="image-gallery"></div>
+            <div class="image-pagination">
+              <button id="imagePagePrevious" class="icon-button small" type="button" title="Previous manifest page" aria-label="Previous manifest page"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <span id="imagePageLabel">1 / 1</span>
+              <button id="imagePageNext" class="icon-button small" type="button" title="Next manifest page" aria-label="Next manifest page"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+            </div>
+            <div class="image-preview-workspace">
+              <div class="image-inspector-stage">
+                <img id="imageSelectedPreview" alt="Selected workspace image" />
+                <div id="imageSelectedPlaceholder" class="empty-state">Select an image</div>
+              </div>
+              <div class="image-navigation">
+                <button id="imagePrevious" class="secondary-button compact-button" type="button">Previous</button>
+                <button id="imageFit" class="secondary-button compact-button active" type="button">Fit</button>
+                <button id="imageActual" class="secondary-button compact-button" type="button">100%</button>
+                <button id="imageNext" class="secondary-button compact-button" type="button">Next</button>
+              </div>
+              <div id="imageDetailsResizer" class="image-details-resizer" role="separator" aria-orientation="horizontal" aria-label="Resize image details" tabindex="0">
+                <button id="imageDetailsToggle" class="image-details-toggle" type="button" title="Collapse details" aria-label="Collapse details" aria-expanded="true">
+                  <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+              </div>
+              <div id="imageDetailsPane" class="image-details-pane">
+                <div class="image-detail-grid">
+                  <div id="imageMetadata" class="image-metadata"></div>
+                  <label id="imageCaptionLabel" class="image-caption-editor">
+                    Caption sidecar
+                    <textarea id="imageCaption" rows="5" placeholder="No caption yet"></textarea>
+                  </label>
+                </div>
+                <div class="image-session-footer">
+                  <button id="imageSaveCaption" class="primary-button compact-button" type="button">Save</button>
+                  <div class="images-artifact-links">
+                    <a id="imageManifestJson" target="_blank" rel="noopener">JSON</a>
+                    <a id="imageManifestCsv" target="_blank" rel="noopener">CSV</a>
+                  </div>
+                  <button id="imageDeleteSession" class="danger-button compact-button" type="button">Close</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="actionsTab" class="tab-panel">
+          <div id="pendingActions" class="pending-actions"></div>
+        </div>
+        <div id="browserTab" class="tab-panel browser-panel">
+          <div class="browser-status-row">
+            <div>
+              <strong id="browserTitle">Browser closed</strong>
+              <div id="browserUrl" class="browser-url">No active session</div>
+            </div>
+            <span id="browserPolicy" class="status-pill">Local only</span>
+          </div>
+          <div class="browser-toolbar">
+            <button id="browserBack" class="icon-button small" type="button" title="Back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button id="browserReload" class="icon-button small" type="button" title="Reload" aria-label="Reload"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+            <button id="browserObserve" class="secondary-button compact-button" type="button">Observe</button>
+            <button id="browserFullPage" class="secondary-button compact-button" type="button">Full page</button>
+            <a id="browserDashboardLink" class="secondary-button compact-button browser-dashboard-link" target="_blank" rel="noopener">Open tab</a>
+            <button id="browserSystemOpen" class="secondary-button compact-button" type="button" disabled title="Open current URL in your normal system browser, outside the agent browser session">System browser</button>
+          </div>
+          <form id="browserAddressForm" class="preview-address-row"><input id="browserAddress" type="url" aria-label="Browser address" placeholder="https://example.com or approved localhost URL" required /><button type="submit" class="secondary-button compact-button">Open</button></form>
+          <div id="browserManual"></div>
+          <div id="browserControlError" class="settings-warning hidden"></div>
+          <label class="inline-check browser-keep-open"><input id="browserKeepOpen" type="checkbox" /> Keep session open</label>
+          <div id="browserEmpty" class="empty-state browser-empty">The browser agent has no active page for this chat.</div>
+          <img id="browserScreenshot" class="browser-screenshot hidden" alt="Current sandboxed browser viewport" />
+          <div class="browser-section">
+            <h3>Tabs</h3>
+            <div id="browserTabs" class="browser-list"></div>
+          </div>
+          <div class="browser-section">
+            <h3>Downloads</h3>
+            <div id="browserDownloads" class="browser-list muted">No downloads</div>
+          </div>
+          <div class="browser-section">
+            <div class="browser-section-head"><h3>Bookmarks</h3><button id="browserAddBookmark" class="secondary-button compact-button" type="button">Add current</button></div>
+            <div id="browserBookmarks" class="browser-list"></div>
+          </div>
+          <details class="browser-log-section">
+            <summary>Actions and errors</summary>
+            <pre id="browserLog" class="tool-log"></pre>
+          </details>
+          <button id="browserClose" class="danger-button" type="button">Close browser session</button>
+        </div>
+        <div id="promptsTab" class="tab-panel">
+          <div class="prompt-presets-panel">
+            <label class="inline-check prompt-enable">
+              <input id="extraPromptEnabled" type="checkbox" />
+              Enable extra system prompt
+            </label>
+            <label>
+              Preset
+              <select id="extraPromptSelect"></select>
+            </label>
+            <label>
+              Name
+              <input id="extraPromptName" placeholder="Prompt name" />
+            </label>
+            <label>
+              Behavior
+              <select id="extraPromptBehavior">
+                <option value="append">Append to active mode</option>
+                <option value="override_mode">Override active mode prompt</option>
+              </select>
+            </label>
+            <label class="prompt-content-label">
+              System prompt
+              <textarea id="extraPromptContent" placeholder="Add global instructions for this run style"></textarea>
+            </label>
+            <div class="dialog-actions split-actions">
+              <button id="deleteExtraPrompt" class="danger-button" type="button">Delete</button>
+              <div class="prompt-action-group">
+                <button id="saveExtraPromptAs" class="secondary-button" type="button">Save as new</button>
+                <button id="saveExtraPrompt" class="primary-button" type="button">Save</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="logTab" class="tab-panel">
+          <div class="log-actions">
+            <button id="refreshLogs" class="secondary-button">Refresh logs</button>
+            <button id="copyLogs" class="secondary-button">Copy logs</button>
+            <button id="refreshBackups" class="secondary-button">Backups</button>
+          </div>
+          <div id="executionArtifacts" class="backup-list"></div>
+          <div id="backupList" class="backup-list"></div>
+          <pre id="toolLog" class="tool-log"></pre>
+        </div>
+      </aside>
+    </div>
+
+    <div id="contextMenu" class="context-menu hidden" role="menu" aria-label="Context menu"></div>
+
+    <dialog id="settingsDialog" class="settings-dialog">
+      <form method="dialog" class="settings-card" novalidate>
+        <div class="dialog-head">
+          <h2>Settings</h2>
+          <button class="icon-button" value="cancel" title="Close" aria-label="Close" formnovalidate>
+            <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <fieldset class="provider-switch">
+          <legend>Model server</legend>
+          <label><input id="modelProviderLmstudio" type="radio" name="modelProvider" value="lmstudio" checked /><span>LM Studio</span></label>
+          <label><input id="modelProviderOpenai" type="radio" name="modelProvider" value="openai" /><span>OpenAI-compatible</span></label>
+        </fieldset>
+        <div id="lmstudioConnectionFields">
+          <label title="LM Studio server URL, usually ending in /v1.">LM Studio base URL<input id="baseUrlInput" /></label>
+          <label title="Optional bearer token when authentication is enabled in LM Studio.">LM Studio API token<input id="tokenInput" type="password" autocomplete="off" placeholder="Optional bearer token" /></label>
+          <label class="inline-check"><input id="clearTokenInput" type="checkbox" /> Clear saved LM Studio token</label>
+          <label class="inline-check" title="Unload other LLMs before loading the selected model. Requires LM Studio's native model API."><input id="unloadOtherModelsInput" type="checkbox" /> Unload other LLMs when switching models</label>
+          <div class="settings-row">
+            <label title="Choose a model or let LM Studio use its loaded default.">Model<select id="settingsModelSelect"></select></label>
+            <label title="Exact model identifier not shown in the list.">Custom model id<input id="settingsModelCustomInput" placeholder="Optional exact model id" /></label>
+          </div>
+          <label title="Maximum duration for one LM Studio completion request.">Request timeout seconds<input id="lmstudioTimeoutInput" type="number" min="60" max="7200" step="30" /></label>
+        </div>
+        <div id="openaiConnectionFields" class="hidden">
+          <label title="OpenAI-compatible API base URL. A bare host address automatically receives /v1.">Server base URL<input id="openaiBaseUrlInput" placeholder="http://127.0.0.1:8080/v1" /></label>
+          <label title="Leave blank for a local server without authentication. Never uses the LM Studio token.">API token (optional)<input id="openaiTokenInput" type="password" autocomplete="off" placeholder="No token required" /></label>
+          <label class="inline-check"><input id="clearOpenaiTokenInput" type="checkbox" /> Clear saved server token</label>
+          <label title="Leave blank to use the server's current/default model. This field never loads or unloads a model.">Model id (optional)<input id="openaiModelInput" placeholder="Server loaded/default" /></label>
+          <div class="settings-row">
+            <label title="0 uses reported active context metadata, with a 100K fallback. Independent of the LM Studio override.">Context window tokens<input id="openaiContextInput" type="number" min="0" max="2000000" step="1024" placeholder="0 = auto" /></label>
+            <label title="Maximum duration for one completion request.">Request timeout seconds<input id="openaiTimeoutInput" type="number" min="60" max="7200" step="30" /></label>
+          </div>
+          <p class="settings-note">Sampling: server defaults. Provider changes apply to the next run.</p>
+          <div id="openaiConnectionStatus" class="settings-note" role="status"></div>
+        </div>
+        <div class="toggle-grid">
+          <label title="Require approval before an agent write changes workspace files."><input id="confirmWritesInput" type="checkbox" /> Confirm writes</label>
+          <label title="Allow deletion without a prompt only for files the app recorded as newly created by the agent and not externally changed. Backups are kept. Unknown files remain protected."><input id="allowDeleteAgentCreatedInput" type="checkbox" /> Delete agent-created files</label>
+          <label title="Allow deletion of existing, unknown or externally modified files. Mixed folders use this permission. Off by default."><input id="allowDeleteInput" type="checkbox" /> Delete existing files</label>
+          <label title="Require approval for existing/unknown files when their deletion is enabled. Agent-created file permission is separate."><input id="confirmDeletesInput" type="checkbox" /> Confirm existing-file deletes</label>
+          <label title="Expose the selected web-search provider to the agent."><input id="allowWebInput" type="checkbox" /> Enable web search</label>
+          <label title="Expose managed image folders, contact sheets, and verified image batches. Ordinary single-image reading remains available when disabled."><input id="allowImageToolsInput" type="checkbox" /> Enable image tools</label>
+          <label title="Allow Python checks/runs and skill helpers using the execution policy below. HTML checks retain the browser network policy."><input id="allowExecutionInput" type="checkbox" /> Enable execution tools</label>
+          <label title="Local Remotion and FFmpeg tools. Requires execution tools and the installed video runtime. Compilation and encoding use MXC; rendering uses a private, local-only browser. No cloud service or automatic dependency installation."><input id="allowVideoInput" type="checkbox" /> Enable video tools</label>
+          <label title="Maximum time for each compilation/render/encoding process.">Video timeout (seconds)<input id="videoTimeoutInput" type="number" min="30" max="7200" value="900" /></label>
+          <label title="Create 3D assets from validated geometry and materials with an app-owned Blender driver. Runs locally outside MXC, without model Python, external assets or the old AI bridge. Requires Execution tools."><input id="allowBlenderInput" type="checkbox" /> Enable Blender asset tools</label>
+          <label title="Connect only to the dedicated editor started by start-blender-live.bat. Live edits run as your Windows user outside MXC and require approval for each run."><input id="allowBlenderLiveInput" type="checkbox" /> Live Blender editor (trusted)</label>
+          <label title="Search the read-only local Storepacks library, import selected assets, and test Godot projects on disposable offline copies inside MXC. Requires Execution tools."><input id="allowGodotInput" type="checkbox" /> Enable Godot project tools</label>
+          <label title="Concurrent Remotion rendering pages. Higher values use more CPU and memory.">Video render workers<input id="videoConcurrencyInput" type="number" min="1" max="8" value="2" /></label>
+          <label title="Expose the isolated Playwright browser tools to the agent."><input id="allowBrowserToolsInput" type="checkbox" /> Enable browser agent</label>
+        </div>
+        <details class="settings-section">
+          <summary>Godot and Blender paths</summary>
+          <div class="settings-row">
+            <label title="Read-only asset library, independent of the Godot installation. Clear to restore the default.">Godot Storepacks folder<input id="godotStorepacksDirInput" type="text" spellcheck="false" /></label>
+            <label title="Select blender.exe from a trusted installation outside the project. Clear to use the bundled version.">Blender executable<input id="blenderExecutableInput" type="text" spellcheck="false" /></label>
+          </div>
+        </details>
+        <details class="settings-section">
+          <summary title="English narration defaults to Phonon. These defaults apply only to Scylla character voices and German speech.">Narration voices</summary>
+          <div class="settings-row">
+            <label title="Default character voice when the request does not name one.">Scylla voice<select id="scyllaVoiceInput"></select></label>
+            <label title="Detailed uses eight Heun steps for a potentially sharper take. Standard uses four Euler steps and is faster. Both use CPU only.">Scylla quality<select id="scyllaQualityInput"><option value="detailed">Detailed</option><option value="standard">Standard</option></select></label>
+            <label title="Negative values slow the delivery; zero is the voice's natural pace.">Scylla pace<input id="scyllaPaceInput" type="number" min="-2" max="2" step="0.1" /></label>
+          </div>
+        </details>
+        <div class="settings-row">
+          <label title="All unsummarized chat history is retained while it fits. On compaction, keep up to this many recent dialogue messages verbatim, space permitting, alongside the continuation memo.">Recent messages after compaction<input id="maxHistoryMessagesInput" type="number" min="1" max="80" step="1" /></label>
+          <label title="Initial model-tool round budget. Strict when auto-extension is off; productive work can earn another 50 rounds when it is on.">Tool call rounds<input id="maxToolRoundsInput" type="number" min="1" max="5000" step="1" /></label>
+          <label class="inline-check" title="Extend by 50 rounds when recent tool results show progress. Repeated failures and unchanged results receive warnings and a three-round recovery opportunity."><input id="autoExtendToolRoundsInput" type="checkbox" /> Auto-extend while progressing</label>
+          <label title="Absolute ceiling across normal and staged rounds, even when making progress. Never lower than the initial round budget. Interrupted work can be continued explicitly.">Absolute round ceiling<input id="toolRoundHardLimitInput" type="number" min="1" max="5000" step="1" /></label>
+        </div>
+        <label id="lmstudioContextField" title="Normally detected from LM Studio's loaded model. Set a value only to override detection; 0 uses automatic detection with a 100K fallback.">LM Studio context window tokens<input id="modelContextTokensInput" type="number" min="0" max="2000000" step="1024" placeholder="0 = auto" /></label>
+        <div class="settings-row">
+          <label title="Maximum completion tokens for one ordinary reasoning/tool turn. Reaching this limit triggers a semantic continuation with prior tool state preserved.">Agent turn output limit<input id="agentCompletionTokenLimitInput" type="number" min="2048" max="131072" step="1024" /></label>
+          <label title="Maximum completion tokens for one staged file-content turn. This is higher to accommodate large contiguous code blocks.">Staged output limit<input id="stagedCompletionTokenLimitInput" type="number" min="4096" max="131072" step="1024" /></label>
+        </div>
+        <details class="settings-section" open>
+          <summary title="Continue long agent runs in a fresh internal model context before the loaded context window is exhausted.">Context management</summary>
+          <label class="inline-check" title="Automatically create a continuation memo and verified tool-state checkpoint before the prompt budget is exhausted."><input id="contextRolloverEnabledInput" type="checkbox" /> Automatic context rollover</label>
+          <div class="settings-row">
+            <label title="Percentage of the usable prompt budget that triggers a proactive rollover. Completion-token reserve is excluded first.">Rollover threshold (%)<input id="contextRolloverThresholdInput" type="number" min="60" max="95" step="1" /></label>
+            <label title="Maximum completion tokens available to the model when it writes the semantic continuation memo.">Continuation memo limit<input id="contextRolloverSummaryInput" type="number" min="2048" max="16384" step="1024" /></label>
+          </div>
+          <div class="settings-inline-actions">
+            <button id="compactContextNow" class="secondary-button compact-button" type="button" title="Queue a context rollover for the active chat at its next model boundary.">Compact next round</button>
+            <span id="compactContextStatus" class="muted"></span>
+          </div>
+        </details>
+        <details class="settings-section" open>
+          <summary title="File-reading, writing, PDF, and tool-result limits.">Agent tool settings</summary>
+          <label class="inline-check" title="Use start/append/finish sessions for larger rewrites to reduce malformed long tool calls."><input id="preferStagedWritesInput" type="checkbox" /> Prefer staged rewrites</label>
+          <div class="settings-row">
+            <label title="Preferred maximum content size for each staged write chunk.">Max write chunk chars<input id="maxWriteChunkCharsInput" type="number" min="500" max="30000" step="500" /></label>
+            <label title="Controls how much raw tool output is returned to the model; full details remain in logs.">
+              Tool result verbosity
+              <select id="toolResultVerbosityInput">
+                <option value="compact">Compact</option>
+                <option value="normal">Normal</option>
+                <option value="debug">Debug</option>
+              </select>
+            </label>
+          </div>
+          <div class="settings-row">
+            <label title="Maximum bytes returned by a normal file read before truncation.">Max file read bytes<input id="maxFileBytesInput" type="number" min="20000" max="5000000" step="10000" /></label>
+            <label title="Maximum PDF pages rendered as images for visual inspection.">Visual PDF pages<input id="pdfVisualMaxPagesInput" type="number" min="1" max="12" step="1" /></label>
+          </div>
+          <div class="settings-row">
+            <label title="Render resolution for visually inspected PDF pages.">Visual PDF DPI<input id="pdfVisualDpiInput" type="number" min="96" max="220" step="12" /></label>
+            <label title="Maximum scanned PDF pages processed by local OCR in one call.">OCR PDF pages<input id="pdfOcrMaxPagesInput" type="number" min="1" max="12" step="1" /></label>
+          </div>
+          <label title="Render resolution used before local OCR; higher values cost more compute.">OCR PDF DPI<input id="pdfOcrDpiInput" type="number" min="120" max="260" step="10" /></label>
+        </details>
+        <details class="settings-section">
+          <summary title="Choose when large flat image folders use manifests, contact sheets, and reduced batches.">Managed image folders</summary>
+          <label title="Auto switches folders above the threshold to managed batching; Direct keeps ordinary reads; Managed always uses sessions.">
+            Image-folder handling
+            <select id="imageFolderHandlingInput">
+              <option value="auto">Auto</option>
+              <option value="direct">Direct</option>
+              <option value="managed">Managed</option>
+            </select>
+          </label>
+          <div class="settings-row">
+            <label title="Auto mode switches to managed handling above this many direct-child images.">Managed threshold<input id="imageManagedThresholdInput" type="number" min="1" max="200" step="1" /></label>
+            <label title="Number of reduced individual images sent to the model at once.">Work batch size<input id="imageBatchSizeInput" type="number" min="1" max="20" step="1" /></label>
+          </div>
+          <div class="settings-row">
+            <label title="Number of labelled thumbnails included on each overview sheet.">Contact-sheet size<input id="imageContactSheetSizeInput" type="number" min="4" max="40" step="1" /></label>
+            <label title="Longest edge of standard reduced images sent to the model.">Standard image edge<input id="imageModelEdgeInput" type="number" min="512" max="3072" step="128" /></label>
+          </div>
+          <label title="Longest edge used when the model explicitly requests high-detail inspection.">High-detail image edge<input id="imageHighEdgeInput" type="number" min="512" max="4096" step="128" /></label>
+        </details>
+        <details class="settings-section">
+          <summary title="Configure opt-in Python runs and browser-based HTML checks.">Execution settings</summary>
+          <div class="settings-row">
+            <label title="Sandboxed scripts use an isolated working copy and OS-enforced restrictions. Trusted mode gives scripts your normal Windows access, bypassing file-tool permissions.">Script isolation<select id="executionModeInput"><option value="sandboxed">Sandboxed (default)</option><option value="trusted">Trusted / unrestricted</option></select></label>
+            <label title="Script networking is separate from browser networking. Only listed local services are reachable by default; public HTTP(S) requires approval for the active run.">Script network<select id="executionNetworkInput"><option value="approved-local">Approved localhost</option><option value="offline">Offline</option></select></label>
+          </div>
+          <div class="settings-row"><span id="executionSandboxStatus" class="muted" role="status">Sandbox not checked</span><button id="testExecutionSandbox" type="button" class="secondary-button compact-button">Test sandbox</button></div>
+          <label title="One HTTP(S) localhost origin per line. This grants access to that service, not just reads. The agent control API is always blocked; saved API tokens are not forwarded.">Script local endpoints<textarea id="executionOriginsInput" rows="2"></textarea></label>
+          <div class="settings-row">
+            <label title="Workspace-relative folder copied for scripts. Dot means the active workspace. Scripts should use paths relative to this folder.">Execution scope<input id="executionScopeInput" placeholder="." /></label>
+            <label title="Ask before copying more than this many GiB into an isolated working copy. No inputs are silently omitted to fit this limit.">Copy approval above GiB<input id="executionCopyLimitInput" type="number" min="1" max="1024" step="1" /></label>
+          </div>
+          <label title="Interpreter used for Python checks, scripts, and tests. Blank selects the app venv when available.">Python interpreter<input id="pythonInterpreterInput" placeholder="Auto: app venv Python, then current Python" /></label>
+          <label title="Node executable for skill helpers and the MXC launcher. Sandboxed mode requires Node 24 or newer; bundled helpers inherit the same isolation policy.">Skill Node interpreter<input id="skillNodeInterpreterInput" placeholder="node" /></label>
+          <div class="settings-row">
+            <label title="Stop an execution tool after this many seconds.">Timeout seconds<input id="executionTimeoutInput" type="number" min="1" max="600" step="1" /></label>
+            <label title="Maximum stdout and stderr characters retained per run.">Max captured output<input id="executionMaxOutputInput" type="number" min="1000" max="200000" step="1000" /></label>
+          </div>
+        </details>
+        <details class="settings-section">
+          <summary title="Network settings for the model browser and workspace preview, plus browser-agent controls.">Browser and preview settings</summary>
+          <label title="Local only blocks public traffic; Local + assets permits only listed HTTPS asset hosts; Public web permits public destinations; Unrestricted permits both public and private destinations.">
+            Network policy
+            <select id="browserNetworkPolicyInput">
+              <option value="local-only">Local only</option>
+              <option value="local-assets">Local + approved assets</option>
+              <option value="public-web">Public web</option>
+              <option value="unrestricted">Unrestricted (advanced)</option>
+            </select>
+          </label>
+          <div id="browserNetworkWarning" class="settings-warning hidden">Unrestricted permits broad network access, but filesystem and action restrictions remain active.</div>
+          <label title="Independent file-only preview origin. Local modes allow the preview servers listed below. Unrestricted allows public and private network requests, not agent API access.">Preview network
+            <select id="previewNetworkPolicyInput">
+              <option value="local-only">Local only</option>
+              <option value="local-assets">Local + approved assets</option>
+              <option value="unrestricted">Unrestricted network (advanced)</option>
+            </select>
+          </label>
+          <label title="Independent preview allowlist, one HTTP(S) loopback origin per line. The LLM server must also allow CORS from the preview origin.">Preview local servers<textarea id="previewAllowedOriginsInput" rows="3"></textarea></label>
+          <p class="settings-note">Preview uses its own origin and storage. Unrestricted permits sending data to public/private servers. It does not grant access to the agent API. Approved asset hosts are shared below.</p>
+          <div class="settings-row">
+            <label title="Close inactive chat browser sessions after this period unless Keep open is selected.">Idle timeout minutes<input id="browserIdleTimeoutInput" type="number" min="1" max="240" step="1" /></label>
+            <label title="Maximum time allowed for an individual browser action.">Action timeout seconds<input id="browserActionTimeoutInput" type="number" min="5" max="120" step="1" /></label>
+          </div>
+          <label title="Additional localhost development origins the browser may reach, one per line.">Approved local origins<textarea id="browserAllowedOriginsInput" rows="4" placeholder="http://localhost:3000"></textarea></label>
+          <label title="Exact public hosts permitted by Local + approved assets. HTTPS GET/HEAD requests only, one host per line.">Approved asset hosts<textarea id="browserAllowedAssetHostsInput" rows="5" placeholder="cdn.jsdelivr.net"></textarea></label>
+          <div class="toggle-grid compact-toggle-grid">
+            <label title="Capture the viewport after browser actions for UI and vision inspection."><input id="browserScreenshotInput" type="checkbox" /> Capture screenshots</label>
+            <label title="Permit only the browser agent's approved artifact types and destinations."><input id="browserDownloadsInput" type="checkbox" /> Allow approved downloads</label>
+            <label title="Permit validated workspace files to be uploaded into approved local apps."><input id="browserUploadsInput" type="checkbox" /> Allow local uploads</label>
+          </div>
+        </details>
+        <label title="Select which app-side search provider is used when web search is enabled.">
+          Web-search provider
+          <select id="webProviderInput">
+            <option value="lmstudio_mcp">LM Studio MCP</option>
+            <option value="builtin_duckduckgo">Built-in DuckDuckGo</option>
+            <option value="local_mcp">Local Web Search MCP</option>
+            <option value="valyu">Valyu API</option>
+            <option value="http_adapter">HTTP adapter</option>
+          </select>
+        </label>
+        <div id="effectiveWebProvider" class="settings-note" role="status"></div>
+        <details class="settings-section">
+          <summary title="Provider-specific web-search connection, cost, and result controls.">Web-search settings</summary>
+          <div id="localMcpFields" class="hidden">
+            <label>Web Search MCP script<input id="localMcpScriptInput" placeholder="C:\path\to\web-search-mcp\dist\index.js" /></label>
+            <label>Node.js executable<input id="localMcpNodeInput" placeholder="node" /></label>
+            <div class="settings-row">
+              <label>Search timeout seconds<input id="localMcpTimeoutInput" type="number" min="10" max="300" step="1" /></label>
+              <label>Maximum returned characters<input id="localMcpContentInput" type="number" min="1000" max="50000" step="1000" /></label>
+            </div>
+            <p class="settings-note">Uses your installed mrkrsl/web-search-mcp directly. No LM Studio or API key needed. Searches use snippets; page reading is available separately.</p>
+            <button id="testLocalMcp" type="button" class="secondary-button">Test MCP connection</button>
+            <div id="localMcpStatus" class="settings-note" role="status"></div>
+          </div>
+          <label title="A plain HTTP search adapter, not an MCP endpoint. Do not put API keys in this URL; use the Valyu API provider and its token field for Valyu.">Web-search endpoint<input id="webEndpointInput" placeholder="HTTP search adapter URL (not MCP)" /></label>
+          <label title="LM Studio MCP plugin identifier used by the LM Studio MCP provider.">LM Studio web-search MCP plugin<input id="webPluginInput" placeholder="mcp/web-search" /></label>
+          <label title="Optional paid Valyu API credential; stored locally by the app.">
+            Valyu API token
+            <input id="valyuTokenInput" type="password" autocomplete="off" placeholder="Optional Valyu token" />
+          </label>
+          <label class="inline-check" title="Remove the currently stored Valyu token when settings are saved."><input id="clearValyuTokenInput" type="checkbox" /> Clear saved Valyu token</label>
+          <div class="settings-row">
+            <label>
+              Valyu source
+              <select id="valyuSearchTypeInput">
+                <option value="web">Web</option>
+                <option value="all">All</option>
+                <option value="proprietary">Proprietary</option>
+                <option value="news">News</option>
+              </select>
+            </label>
+            <label>
+              Valyu content length
+              <select id="valyuResponseLengthInput">
+                <option value="short">Short</option>
+                <option value="medium">Medium</option>
+                <option value="large">Large</option>
+                <option value="max">Max</option>
+              </select>
+            </label>
+          </div>
+          <div class="settings-row">
+            <label>Valyu search max CPM<input id="valyuSearchMaxPriceInput" type="number" min="0" step="0.01" placeholder="Auto" /></label>
+            <label>Valyu contents max $<input id="valyuContentsMaxPriceInput" type="number" min="0" step="0.001" placeholder="0.05" /></label>
+          </div>
+          <label>Valyu max paid calls per turn<input id="valyuMaxCallsInput" type="number" min="1" max="20" step="1" /></label>
+        </details>
+        <details class="mode-editor">
+          <summary title="Edit the mode-specific system prompts used by Plan, Build, Ask, and Review.">Mode presets</summary>
+          <label>Preset<select id="modeEditorSelect"></select></label>
+          <label>Name<input id="modeNameInput" /></label>
+          <label>Description<input id="modeDescriptionInput" /></label>
+          <label>System prompt<textarea id="modePromptInput"></textarea></label>
+          <div class="dialog-actions split-actions">
+            <button id="resetModePrompt" class="secondary-button" type="button">Reset default</button>
+            <button id="saveModePrompt" class="primary-button" type="button">Save preset</button>
+          </div>
+        </details>
+        <div class="dialog-actions">
+          <button id="saveSettings" class="primary-button" value="default">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="powerDialog" class="settings-dialog power-dialog">
+      <form method="dialog" class="settings-card power-card">
+        <div class="dialog-head">
+          <h2>Agent status</h2>
+          <button class="icon-button" value="cancel" title="Close" aria-label="Close">
+            <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="power-status-list" aria-live="polite">
+          <div><span>Python agent</span><strong id="powerAgentStatus">Checking</strong></div>
+          <div><span>Uptime</span><strong id="powerUptime">-</strong></div>
+          <div><span>Browser runtime</span><strong id="powerBrowserStatus">Checking</strong></div>
+        </div>
+        <p class="settings-note">Releasing browser resources closes isolated browser sessions and Edge, but keeps the agent running. Shutdown stops generation, closes browser resources, and exits Python. Restart with <code>run.bat</code>.</p>
+        <div class="dialog-actions split-actions">
+          <button id="releaseBrowserResources" class="secondary-button" type="button">Release browser</button>
+          <button id="shutdownAgent" class="danger-button" type="button">Shut down agent</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="workspaceDialog" class="settings-dialog">
+      <form method="dialog" class="settings-card">
+        <div class="dialog-head">
+          <h2>Workspaces</h2>
+          <button class="icon-button" value="cancel" title="Close" aria-label="Close">
+            <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div id="workspaceList" class="workspace-list"></div>
+        <label>Name<input id="workspaceNameInput" placeholder="Optional display name" /></label>
+        <label>Folder path<input id="workspacePathInput" placeholder="C:\Projects\my-workspace" /></label>
+        <div class="dialog-actions split-actions">
+          <button id="pickWorkspaceFolder" class="secondary-button" type="button">Pick folder</button>
+          <button id="createWorkspace" class="primary-button" type="button">Open / create</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="skillImportDialog" class="skill-import-dialog">
+      <div class="skills-toolbar"><h2>Import skills</h2><button id="skillImportClose" class="icon-button small" type="button" aria-label="Close import" title="Close">&times;</button></div>
+      <div class="skills-toolbar">
+        <select id="skillImportType" aria-label="Import source"><option value="folder">Local folder</option><option value="archive">ZIP / .skill</option><option value="github">GitHub</option></select>
+        <select id="skillImportScope" aria-label="Install destination"><option value="user">User library</option><option value="workspace">This workspace</option></select>
+      </div>
+      <div class="skills-toolbar"><input id="skillImportLocation" placeholder="Local skill folder" aria-label="Skill source" /><button id="skillImportBrowse" class="icon-button small" title="Choose skill folder" aria-label="Choose skill folder" type="button"></button></div>
+      <input id="skillImportArchive" class="hidden" type="file" accept=".zip,.skill" aria-label="Skill archive" />
+      <button id="skillImportPreview" class="secondary-button compact-button" type="button">Preview import</button>
+      <div id="skillImportStatus" role="status" class="skill-status"></div>
+      <div id="skillImportCandidates" class="skill-import-candidates"></div>
+      <div class="skills-toolbar"><label class="inline-check"><input id="skillImportApprove" type="checkbox" checked /> Approve imported skills</label><button id="skillImportInstall" class="primary-button compact-button" type="button" disabled>Install selected</button></div>
+    </dialog>
+    <script src="/skills.js?v=2"></script>
+    <script src="/browser-manual.js?v=1"></script>
+    <script src="/video.js?v=2"></script>
+    <script src="/live-progress.js?v=2"></script>
+    <script src="/app.js?v=79"></script>
+  </body>
+</html>

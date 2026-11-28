@@ -1,0 +1,1056 @@
+{
+  "format": 1,
+  "version": "2026.11.28",
+  "components": {
+    "core": {
+      "app/__init__.py": {
+        "bytes": 31,
+        "sha256": "12eb3b60b93f85bd25602ed13c609025483aa99a8d75fb992c55760b60f33754"
+      },
+      "app/agent_loop.py": {
+        "bytes": 153255,
+        "sha256": "7271a5ed0f4f3d90b11a7118fa6b577a3d9a61e5a160fd3e4e86b95ec9bc3c6d"
+      },
+      "app/blender_assets.py": {
+        "bytes": 9737,
+        "sha256": "455032938e4e6bbd04161a11397aa4d58db176e2805a58422322bd52a537e044"
+      },
+      "app/blender_library.py": {
+        "bytes": 3325,
+        "sha256": "0d6cf65dee4af9f4c2e018b357b038ee7fe974f35768de8ae4a4bfb8ccf79eca"
+      },
+      "app/blender_live.py": {
+        "bytes": 4121,
+        "sha256": "395730991b8515f60ea7d24ad468294f2623b59b26d285427f19acc3baf72a90"
+      },
+      "app/browser_agent.py": {
+        "bytes": 44586,
+        "sha256": "14182d0d78bcf700ef65d7dd61f7d1b42f983355aa4b45b8f97abcf1b98f0654"
+      },
+      "app/config.py": {
+        "bytes": 12127,
+        "sha256": "73bf48750c0f72bdb91287eea13025b405a525d31694b5fce77e1f1e2103103c"
+      },
+      "app/context_memory.py": {
+        "bytes": 2961,
+        "sha256": "4195d9826d3ebca1c78c58c2d1f929cbae438784766588fdedc40dd02d36c380"
+      },
+      "app/db.py": {
+        "bytes": 39831,
+        "sha256": "c2fc5be25773a9da55eadb6fb782f4940f2a88810f738b46387232cfe4074a13"
+      },
+      "app/execution.py": {
+        "bytes": 30520,
+        "sha256": "7fdf0c4b2d6bb52c5eeecc603d82eb348860e41f26ec2238ff92c07dbc24c973"
+      },
+      "app/execution_changes.py": {
+        "bytes": 10937,
+        "sha256": "396ed68dd55fea4c38306def4bdc26ece9ef84f85eda19ecd91bd916739a8a6b"
+      },
+      "app/execution_proxy.py": {
+        "bytes": 8419,
+        "sha256": "41a6b1fed32679812f7d228ad3a63d4e45a61d25eeef09b45bb1c15f0b8243e0"
+      },
+      "app/file_continuation.py": {
+        "bytes": 11206,
+        "sha256": "d6514ef92f8b8a5ac3a0fe0531c0dd2c1db45f282ad68d4a19ae89807a81beae"
+      },
+      "app/file_provenance.py": {
+        "bytes": 4450,
+        "sha256": "bb823b6413e3ffa1c62dc7c415b72c2fc95fc55d6e305c570873c9da6febb8a9"
+      },
+      "app/godot_library.py": {
+        "bytes": 8289,
+        "sha256": "74f0d53c3806e0c9c6484a527a36b18493ce977e5c9ccd1e2b0908f8efda7ed0"
+      },
+      "app/godot_tools.py": {
+        "bytes": 13272,
+        "sha256": "e7acc28a7e3d2dd9ff6987f51597a960efb06f989881b428f2973c0850be7afc"
+      },
+      "app/image_sessions.py": {
+        "bytes": 46331,
+        "sha256": "502e8236ea1d7b124810b71374f022ca48c844b948cf66f47315e200861ca82c"
+      },
+      "app/install_storepacks.py": {
+        "bytes": 2800,
+        "sha256": "9bca65a9de946791570960b04bc4cd34b5d6346dea69d67ffccfa55d42da0fd9"
+      },
+      "app/lmstudio_client.py": {
+        "bytes": 47398,
+        "sha256": "014cd37d66528dc3b9eb34e3e054307c750fdc81897e90329532cc5f9269427e"
+      },
+      "app/local_web_mcp.py": {
+        "bytes": 7298,
+        "sha256": "1ad9d0288dd11fcfd2f19082414f12717ca6b6d7726967f2f50b760fe2318a7a"
+      },
+      "app/main.py": {
+        "bytes": 66476,
+        "sha256": "9517271eaa607ac76fbe33545609136628a3016ad76cc1f8334c604df3e424fe"
+      },
+      "app/mcp_stdio_bootstrap.mjs": {
+        "bytes": 446,
+        "sha256": "12b748dcff74d70280efb20a0b9a801e17e394b594bde00b96152934dfce586c"
+      },
+      "app/model_lifecycle.py": {
+        "bytes": 3686,
+        "sha256": "c509359a9e29abe21fa70cfd29f73d6c5df6afc4acd959bd3751dff5c776d33f"
+      },
+      "app/modes/ask.yaml": {
+        "bytes": 257,
+        "sha256": "3f7ba1260a68c390cf905f85ea5d321a989edd52977c907c46b2cd6291bb3c37"
+      },
+      "app/modes/build.yaml": {
+        "bytes": 647,
+        "sha256": "850ed1c428bfcb85cec27a1a91162ac299e407afa4b41a97c6926d8c96f6d7ed"
+      },
+      "app/modes/plan.yaml": {
+        "bytes": 422,
+        "sha256": "dd40122026b8aa9d63d8bb4ac6fa78f7685378dc82522d3dc3551772802c1ff0"
+      },
+      "app/modes/review.yaml": {
+        "bytes": 568,
+        "sha256": "c3fc697d06741675d217f06f0a17f38bd04f45e576cef0df6dda0119e3640ead"
+      },
+      "app/preview_server.py": {
+        "bytes": 4711,
+        "sha256": "05b65c85d76844792f9d7179653eef9d64646dc8ff258ecb53afeb0b77818b3f"
+      },
+      "app/reasoning.py": {
+        "bytes": 4867,
+        "sha256": "f611dd96d42b9e36b77d4dd190f35cdaff8c3a63a6234dc8cb16a7dc69b0e732"
+      },
+      "app/render_asset.py": {
+        "bytes": 1715,
+        "sha256": "15bd0b1eff35596ec7e17c2067fbe52c20f83a8f7bd5908d2b38c9cc63dc73c6"
+      },
+      "app/run_guard.py": {
+        "bytes": 7329,
+        "sha256": "13ae10151e2cde01d263f841f5698189dcd339bb0fb0c0a6ce6c0aeb1afb1b4b"
+      },
+      "app/security.py": {
+        "bytes": 2311,
+        "sha256": "f00473c38ee774413158c77f0d2b4b22088e6cd7f0885212bcc4613f4b29a805"
+      },
+      "app/server.py": {
+        "bytes": 874,
+        "sha256": "f90f03ccb43f256eae6667a42b74049ccfc4184dad4f68bfd69fc75f1be1dd4b"
+      },
+      "app/skill_api.py": {
+        "bytes": 6842,
+        "sha256": "28d396b5baa0389d9cef1636bdad9086798883ebd8472312ebed97fa5c95e4c7"
+      },
+      "app/skill_imports.py": {
+        "bytes": 15775,
+        "sha256": "8178e3693b02929d9d151bbaa53a100bcf848f056a8ece1fcebd04934f6d9d97"
+      },
+      "app/skill_runtime.py": {
+        "bytes": 15295,
+        "sha256": "9276a7332a9f89b287845ad3aeb887e847d4cee35a7f7bed406a5027d9dfd796"
+      },
+      "app/skills.py": {
+        "bytes": 20438,
+        "sha256": "778a179adda5c9c79bb196861c322088914c3eb93fec999676c0bf2043fa268e"
+      },
+      "app/tools/__init__.py": {
+        "bytes": 35,
+        "sha256": "929ef2c3e51d572965ba774176a4a81f91832bcd14a0c8f780a90536c3fb0e51"
+      },
+      "app/tools/workspace_tools.py": {
+        "bytes": 137261,
+        "sha256": "117e07d077a7cd951141a2c5fa5a09fa0c54a927b843dfb68f5ebd873bcd77b7"
+      },
+      "app/video.py": {
+        "bytes": 41153,
+        "sha256": "d08a84d1b02b780b5b98a6942c455328b6c532d0346a306469895702200f1c94"
+      },
+      "app/video_api.py": {
+        "bytes": 2587,
+        "sha256": "0f544cfaed6f8c45a6c03b9b81f2568998c3404cf303920128fb5489807c7966"
+      },
+      "app/video_narration.py": {
+        "bytes": 5527,
+        "sha256": "c4299c84da275bef81c36e5074b083434660506468b42c00d992584877077a10"
+      },
+      "app/video_server.py": {
+        "bytes": 4340,
+        "sha256": "038f0e08381e974701158f202e5d2d4b47a36f96cb818b84a34eac1917233ff3"
+      },
+      "app/video_tools.py": {
+        "bytes": 10499,
+        "sha256": "1737294400a4a7b75b7ef616d838e5cb4567dc5970f469f4f0ded21405155d91"
+      },
+      "app/video_transcript.py": {
+        "bytes": 3163,
+        "sha256": "b4f4d03c070230c61d5016611111f248f575d37cf5227e657f182d0d7e021693"
+      },
+      "app/video_transition.py": {
+        "bytes": 2412,
+        "sha256": "8630b1db4f6c1cc0d36b36299f6cff198fbf738d09dfa031cc9b1ec00709e7c3"
+      },
+      "app/workspace/__init__.py": {
+        "bytes": 45,
+        "sha256": "91c6a00feb21df0a6cd09eec28c238fc84a33d7f8a32828a2eb5f8259c6b78ab"
+      },
+      "app/workspace/indexer.py": {
+        "bytes": 21053,
+        "sha256": "cd31d0cf79f1410c2b98ae6226ac65d52e9a3cccf37b6b7e5857782ce3f08c56"
+      },
+      "app/workspace/sandbox.py": {
+        "bytes": 2271,
+        "sha256": "51082c80a002cb7a917b04f2225d70e29f28dfdcff78a8c746ef1d18a719b35d"
+      },
+      "app/workspace_preview.py": {
+        "bytes": 3797,
+        "sha256": "c1d3adfa34d442669ebb65b9379b25f10611478fdd85419e5e0f9b823c157222"
+      },
+      "docs/blender-assets.md": {
+        "bytes": 5512,
+        "sha256": "9ee56fcdb83b5dccb6353d55625e8fe6b6a010e43828c8d8e6305ed6af9981e4"
+      },
+      "docs/codex-creative-tools.toml": {
+        "bytes": 838,
+        "sha256": "77811c821d3ed1e89e5fd86b499d697cae1289d62fa87dfd4125a4a4ab70d6e2"
+      },
+      "docs/creative-tools.md": {
+        "bytes": 5687,
+        "sha256": "5411f297e371016bbbe7d2b49086d5604f7221d1049a706bc17c429be8d7fd72"
+      },
+      "docs/examples/table-radio.json": {
+        "bytes": 2881,
+        "sha256": "e6928ec8abcc29536d1dbcbb87bc8dba82d91e22ea70417544d31f22002a16bc"
+      },
+      "docs/local-video.md": {
+        "bytes": 9813,
+        "sha256": "729d8fb8df3aac452da1435902ea6eed79ce704838ffc823fc31e7bdfa430aae"
+      },
+      "docs/release-updater-plan.md": {
+        "bytes": 4320,
+        "sha256": "76507b26dd26cef90d8ca353121ef5f9a8b169d8c865be61421903715260e417"
+      },
+      "docs/windows-installer.md": {
+        "bytes": 5300,
+        "sha256": "9a76b1778a704062d38758d0f671c693ed7bff720ee59a03f4cba260a7b9f76e"
+      },
+      "install.bat": {
+        "bytes": 84,
+        "sha256": "902b8a55a3a604fd378367d8aea4c40937d96df146babb5f6d8b913f3705bf89"
+      },
+      "installer/__init__.py": {
+        "bytes": 78,
+        "sha256": "e58cbb9cfcf1dde4585c5fc06f1107382ddb8c9153d2775b039b2821e66c61bc"
+      },
+      "installer/components.py": {
+        "bytes": 12634,
+        "sha256": "ece19bc089b72052f1dcd5a8f656afc23b0ef919862914173bd29bd560d28541"
+      },
+      "installer/launch.bat": {
+        "bytes": 414,
+        "sha256": "d79ec565fbb7880a48029947cb6fcec6f87a7d5686c326daef4e2fbedaba50cc"
+      },
+      "installer/lock.py": {
+        "bytes": 927,
+        "sha256": "eda2c1c2ededd44b1c61af47e23a9a3a0ee82582951bccd67c31147ddeb81b3f"
+      },
+      "installer/manage.py": {
+        "bytes": 11992,
+        "sha256": "5e82edc927ac36d6d7f695040dfdd4cb1067fc0444c496f5c94d9eec6e34ce5d"
+      },
+      "installer/release.py": {
+        "bytes": 7494,
+        "sha256": "65797190879f90843c2433b67c72ddbda33c606b43fac2d970d99ed8393508b3"
+      },
+      "installer/voices.json": {
+        "bytes": 5037,
+        "sha256": "f7f10d87b55bd987fc03bae5ccd6f7f6a2c5000fb719de577220d990aa658bb3"
+      },
+      "installer/whisper.json": {
+        "bytes": 514,
+        "sha256": "00f781b386cbd3b6d9c00dd4db911de5a534b53400960ee9f517e7e52ad55aca"
+      },
+      "README.md": {
+        "bytes": 32482,
+        "sha256": "d80cb66e09ea53e276fb89300322ce89efd59011517948c7b33bd6398f705112"
+      },
+      "requirements.txt": {
+        "bytes": 276,
+        "sha256": "524f66bfad68cedc73cb9e960bf1b6a05f4de73440be85a933de65e3792feb2f"
+      },
+      "run.bat": {
+        "bytes": 302,
+        "sha256": "c4d2851335cce6eae9b88ae7cfb0ecd07b6788a803f778b75491f7cbae27828e"
+      },
+      "runtime/blender/build_asset.py": {
+        "bytes": 5930,
+        "sha256": "18b53b904adcb7891e605c31991973e129a3a326316b708ada11d41d4893f68e"
+      },
+      "runtime/blender/install.py": {
+        "bytes": 1684,
+        "sha256": "1c89f2e0b3106cbcb67ef4e73f425c9e53b5983750de90b005fa8a7146e51929"
+      },
+      "runtime/blender/preview_library.py": {
+        "bytes": 1813,
+        "sha256": "c7a39a9ea62d07f67bcabdb67bbbe1670a10e101886dc470548494572df9febe"
+      },
+      "runtime/blender-mcp/call_tool.py": {
+        "bytes": 1513,
+        "sha256": "cd84ce057a255a736b2554688fcb3a8b0ca59cc1b5bf3736a79ba4ffaf1a444b"
+      },
+      "runtime/blender-mcp/editor.py": {
+        "bytes": 1763,
+        "sha256": "36e26a0c5aad922b589d3039d8b9901a390e45a1802aa61f59c68a7dccbe53a0"
+      },
+      "runtime/blender-mcp/start_editor_bridge.py": {
+        "bytes": 732,
+        "sha256": "b461dd5febc1ecbdaa55090cb661f2af86bcc4dd81aa15518150f3834b7a3a9e"
+      },
+      "runtime/execution/launcher.mjs": {
+        "bytes": 3133,
+        "sha256": "9e34494e8c9744090a42cfce34a923f3b30f7a170685134f821684a816d0a7a1"
+      },
+      "runtime/execution/package-lock.json": {
+        "bytes": 13273,
+        "sha256": "a17b3ab7b5c1c0567456a6a7a31e5e59156d99e649df55adbe4a6c8523cb4ace"
+      },
+      "runtime/execution/package.json": {
+        "bytes": 136,
+        "sha256": "0bb3d610b97d72f8a62a39acc0a05eaaa7dce6836f101fb3e63780ec59f7bc54"
+      },
+      "runtime/execution/setup.ps1": {
+        "bytes": 1041,
+        "sha256": "50403d594d4720d6583ff6d7850c832b48f7855ab3190d845efc089ef2b4c804"
+      },
+      "runtime/godot/install.py": {
+        "bytes": 2399,
+        "sha256": "23a0184e4dda2f51113e0ba3df5e2e74dc8c4a3c4dcd803a1a4e26165014fa51"
+      },
+      "runtime/godot/playtest.gd": {
+        "bytes": 3703,
+        "sha256": "5963e0a14406297b6363015cfb24649b4ea98210398a93b37f4a3e9375effe6d"
+      },
+      "runtime/import_narration.py": {
+        "bytes": 2886,
+        "sha256": "b0632e32ebc6f64d5714d2eedc7035e8e96b4718c82e14da2084eab045f38dce"
+      },
+      "runtime/video/connect-browser.mjs": {
+        "bytes": 1850,
+        "sha256": "d6e76170b81a029d91cbcb6be88acef5d4194a441f6710d5fd0bea6332d7a449"
+      },
+      "runtime/video/package-lock.json": {
+        "bytes": 147469,
+        "sha256": "94c50ed916389937b58cc2c6be8264fd3d3438a270d04fe03a42077a44dbbf24"
+      },
+      "runtime/video/package.json": {
+        "bytes": 584,
+        "sha256": "4058f21dcac3b4f20b00f08cffad8ec0482ef36b7318970915a3dfeabf4290fa"
+      },
+      "runtime/video/setup.mjs": {
+        "bytes": 1157,
+        "sha256": "bb9244b5f9453c082c5e8a73d2967e00fe4dffbc973d2573b6cfb63c232c6856"
+      },
+      "runtime/video/setup_whisper.py": {
+        "bytes": 2982,
+        "sha256": "26b5f65e69de2f6c08a8a5d78f862649f23f264a0a2f746f16c6e75460634c9b"
+      },
+      "runtime/video/skills/local-video/SKILL.md": {
+        "bytes": 5060,
+        "sha256": "b7ae669aeeaa4420bc5dfcb38d07f3026d138e85a01a67355194443074241571"
+      },
+      "runtime/video/templates/package.json": {
+        "bytes": 178,
+        "sha256": "2f28d6686ae44d68b24b75d4fca78c02f3e923e9e128d028b7e280e84071a7c7"
+      },
+      "runtime/video/templates/README.md": {
+        "bytes": 480,
+        "sha256": "e12b2d8251b19ebf949ed0317029acb3a03794f0d25a1b0137f8dcb6e1493705"
+      },
+      "runtime/video/templates/src/index.tsx": {
+        "bytes": 250,
+        "sha256": "1c07547ac0e8d48cdd6c95be38ffd56dd8c1a5209623ff609fa498026b75f79f"
+      },
+      "runtime/video/templates/src/Main.tsx": {
+        "bytes": 528,
+        "sha256": "5c099a41f0b941a490508dfb0105263752710800022671130c3e7033bfdd30ef"
+      },
+      "runtime/video/worker.mjs": {
+        "bytes": 7295,
+        "sha256": "e78dd84621901f6ef3376d55631979e91ee520741ad1b4616f1c14fc0bbfe698"
+      },
+      "setup-blender.bat": {
+        "bytes": 112,
+        "sha256": "c31318c05f2dd86c9648070250ec841f08c5a4f3ced0a2fffe20beecc30697a3"
+      },
+      "setup-godot.bat": {
+        "bytes": 229,
+        "sha256": "e4cb68609fea9f9ba1d90d19d134e7938575fb04386c890a63639e01cd1d72c9"
+      },
+      "setup-narration.bat": {
+        "bytes": 113,
+        "sha256": "3aa011e96f806b065f99383fb99a920873f18a7c525f23f8fe980b2e10c1573a"
+      },
+      "setup-video.bat": {
+        "bytes": 643,
+        "sha256": "196a4a22a846d28a1c1f2315177456d1d416e9db7ad477c5cedd72d3d7e1207c"
+      },
+      "setup-whisper.bat": {
+        "bytes": 282,
+        "sha256": "26f62f21cc050721ff88f2334f21b055ae42bd9b379594073cfac31d8ad28bcd"
+      },
+      "start-blender-live.bat": {
+        "bytes": 104,
+        "sha256": "a3b87f810785edcf9a34062030157965b3bb5213c65670ae23ca0c65dab8fd72"
+      },
+      "static/app.js": {
+        "bytes": 172895,
+        "sha256": "479ab8801b6d30d7ee44ebe075badf379cea19f19216a5fd588080c904c6ff2d"
+      },
+      "static/browser-manual.js": {
+        "bytes": 4241,
+        "sha256": "93cabf0cb8b0087d6f3b49bd129040b39dcbcbf3722a5296309b02db001f8af9"
+      },
+      "static/browser.html": {
+        "bytes": 3207,
+        "sha256": "57bef3b83bcde4a425a6ebae9e9203caee0ceccf77612dfca006d5f1b8597e63"
+      },
+      "static/browser.js": {
+        "bytes": 7212,
+        "sha256": "c9910792c35db1c15cf3d17cc2403f77ddbaf5518080276cb88bb273a7367a5e"
+      },
+      "static/images.html": {
+        "bytes": 5248,
+        "sha256": "8deee080bb2abf201e9bb29db0379cd2ae6f3652678ed768bb5805acb830efc4"
+      },
+      "static/images.js": {
+        "bytes": 15442,
+        "sha256": "603da00a71b066ee42d53017ac8be55bcc6d1f88d731bb610a97b135290d81b9"
+      },
+      "static/index.html": {
+        "bytes": 60893,
+        "sha256": "8cefcae0846ca53e200647512bf29a3ed5d10d8efbc5e780deb73cc33a411037"
+      },
+      "static/live-progress.js": {
+        "bytes": 11356,
+        "sha256": "eaecef1c4a5b5f238bd031f865812ad6c459fbe81c86eedbde5df64b1691fc03"
+      },
+      "static/skills.js": {
+        "bytes": 18676,
+        "sha256": "3291c65eb8613d1b5ad39dbfe5ac742a248883f9e062cde5ba02fe2e37b575c5"
+      },
+      "static/styles.css": {
+        "bytes": 67584,
+        "sha256": "75d3fa324404ce6a7ab5abbd3c1c259ac809bdebf3ddd774b010a63838f8b4e0"
+      },
+      "static/video.js": {
+        "bytes": 11404,
+        "sha256": "91b9a962dfbeb5e8829d08db6474e60d6d9122a1c231ddc65780b6030fb9f4bd"
+      },
+      "stop-port.ps1": {
+        "bytes": 691,
+        "sha256": "24f3bf3a493eee29922578169c1fe7076d719b15e2951e9dc0d5b044947b6631"
+      },
+      "stop.bat": {
+        "bytes": 161,
+        "sha256": "a20b4ddfbb4c8ef17f5b72950b306855a16a4a4c9b0f729224ead4a5a826ff7d"
+      },
+      "update.bat": {
+        "bytes": 83,
+        "sha256": "b21c8c0709135180f0d5277857fdc0f8352ba017557f26215f4369cece4829b2"
+      },
+      "workflow-skills/blender-assets/SKILL.md": {
+        "bytes": 2147,
+        "sha256": "2017dcb36e24e35d9b46f2e9b9e977f7d0b0d57b3945f20e9bea8cb7ff5de008"
+      },
+      "workflow-skills/godot-projects/SKILL.md": {
+        "bytes": 2281,
+        "sha256": "5f9877cc8ada62bd583003f09bcf8a1e33a7f063056762dbd80e805accd1855b"
+      },
+      "workflow-skills/media-workflows/SKILL.md": {
+        "bytes": 1228,
+        "sha256": "8b08226ba798b3675a0c3f359a1c587115a9fbec1b51d6b7438a93f0f0239f03"
+      }
+    },
+    "starters": {
+      "runtime/blender/library/office-human.glb": {
+        "bytes": 12507868,
+        "sha256": "1f1db65444581a70f4dd18d58ffdbea1669cf7af77dc8ff391d664785d440f81"
+      },
+      "runtime/blender/library/office-human.json": {
+        "bytes": 405,
+        "sha256": "21d4bb73ce3bca4152eb94031bdd8d5e1e59ce48f6f753b39f35f6f4960aa720"
+      },
+      "runtime/blender/library/SOURCES.md": {
+        "bytes": 2754,
+        "sha256": "d4977d5921f4a28d1ec52208e3160809321bdae5c34e948f58f892134d005ce0"
+      },
+      "runtime/blender/library/toy-car.glb": {
+        "bytes": 5433704,
+        "sha256": "b51f4935633ca0a310270321d26dc376456c19193f554c22898536a53b49ebcc"
+      },
+      "runtime/blender/library/toy-car.json": {
+        "bytes": 363,
+        "sha256": "f05001e49a8b2576a9dae6cb9139f900c739cdb69ccb22d0454d66a555aa3197"
+      },
+      "runtime/blender/library/tree.glb": {
+        "bytes": 33848,
+        "sha256": "c46d95a306dfde2fae6f8721c966f3e397cd6bfb01a5942637cbb7afa58a5197"
+      },
+      "runtime/blender/library/tree.json": {
+        "bytes": 310,
+        "sha256": "18e890e1025c2820296fa8f695c2a13da0fc1b4f21f23a9c0a5911ae9ce5da49"
+      },
+      "runtime/blender/library/trophy.glb": {
+        "bytes": 26808,
+        "sha256": "c532fd6f8a4cd6b9bd31d8fe1d7b7be9964020254e5b0147335f47d9c750cf26"
+      },
+      "runtime/blender/library/trophy.json": {
+        "bytes": 303,
+        "sha256": "0816d54dce5f94dcc684ab68eabd6ea0ecd44e18c81d6d24571b29d5bc9ade92"
+      }
+    },
+    "storepacks": {
+      "libraries/godot/Storepacks/starter-kit-basic-scene/icon.png": {
+        "bytes": 6136,
+        "sha256": "e013c11883ed10ffc0750e2d07dcd178c59687ac4265c8f52d168d9285d98cdb"
+      },
+      "libraries/godot/Storepacks/starter-kit-basic-scene/LICENSE.md": {
+        "bytes": 1063,
+        "sha256": "a1b860d3d4348ec91c134645716e4cabc374313e017353420d57b44e49d56874"
+      },
+      "libraries/godot/Storepacks/starter-kit-basic-scene/README.md": {
+        "bytes": 1505,
+        "sha256": "43d0420aa8455168bc9a430f89ba17511af7e482272a5834cd0d415fe5202622"
+      },
+      "libraries/godot/Storepacks/starter-kit-basic-scene/sample/Mini Arena/License.txt": {
+        "bytes": 721,
+        "sha256": "499e6af94c9258fb965ef55cbb91c57ca6cbacccc3a7f8d6cd6f5059cd59b8df"
+      },
+      "libraries/godot/Storepacks/starter-kit-basic-scene/sample/Mini Arena/Models/GLB format/banner.glb": {
+        "bytes": 22108,
+        "sha256": "96e1cf7924fcc871be0e7e182c9b918de381b9783ca9e96922f8db62af384056"
+      },
+      "libraries/godot/Storepacks/starter-kit-basic-scene/sample/Mini Arena/Models/GLB format/block.glb": {
+        "bytes": 2804,
+        "sha256": "656e07f0a3e7d0620892aca6fc40683b4266ff6b9672ecf89f3553e5ed85a1fb"
+      },
+      "libraries/godot/Storepacks/starter-kit-basic-scene/sample/Mini Arena/Models/GLB format/border-corner.glb": {
+        "bytes": 11124,
+        "sha256": "120ce330ca50fe50e51bf693eadb957abaca972c42d573a07d8e8e404560bc3c"
+      },
+      "libraries/godot/Storepacks/starter-kit-basic-scene/sample/Mini Arena/Models/GLB format/border-straight.glb": {
+        "bytes": 6520,
+        "sha256": "76ef69e8858f3d17c652d92033a553db58296135a5810d1bd5e54f47b5aa40c4"
+      },
+      "libraries/godot/Storepacks/starter-kit-basic-scene/sample/Mini Arena/Models/GLB format/bricks.glb": {
+        "bytes": 13192,
+        "sha256": "fd1d2c033c7db8b7352ac1becdab447d09cabcc11c73adf9bb6790f9680eaa86"
+      },
+      "libraries/godot/Storepacks/starter-kit-basic-scene/sample/Mini Arena/Models/GLB format/character-soldier.glb": {
+        "bytes": 215704,
+        "sha256": "b0410b4a34068e56ac1af3a2571f4497f84f1e481cced895b618d1fe8136529c"
+      },
+      "libraries/godot/Storepacks/starter-kit-basic-scene/sample/Mini Arena/Models/GLB format/column-damaged.glb": {
+        "bytes": 14308,
+        "sha256": "442a6856e7e2d042c9e3af155dabf6d394f7ba91b2e271ee6392da22555a072c"
+      },
+      "libraries/godot/Storepacks/starter-kit-basic-scene/sample/Mini Arena/Models/GLB format/column.glb": {
+        "bytes": 17140,
+        "sha256": "5c815b5fd43d613a21afddaaa90dc2f90b80e31f03dbdde98921cb7424e836c0"
+      },
+      "libraries/godot/Storepacks/starter-kit-basic-scene/sample/Mini Arena/Models/GLB format/floor-detail.glb": {
+        "bytes": 6484,
+        "sha256": "804224caf3008fcdbd57d7ccc2c4734320c58ca880895699307670d2443e324b"
+      },
+      "libraries/godot/Storepacks/starter-kit-basic-scene/sample/Mini Arena/Models/GLB format/floor.glb": {
+        "bytes": 1796,
+        "sha256": "15512c5ca6e9d3eb60efd237bbbf5b8010fdea63e0d8e6623f72b59de20279ab"
+      },
+      "libraries/godot/Storepacks/starter-kit-basic-scene/sample/Mini Arena/Models/GLB format/stairs-corner-inner.glb": {
+        "bytes": 7584,
+        "sha256": "2e232cecda1d633acc1b78707ee50089fd40a167293c173536d61ef064697a5c"
+      },
+      "libraries/godot/Storepacks/starter-kit-basic-scene/sample/Mini Arena/Models/GLB format/stairs-corner.glb": {
+        "bytes": 8752,
+        "sha256": "af8eb87dc8826e184f585ebccf0592c909da7370559cd840b218593f4b1c8a38"
+      },
+      "libraries/godot/Storepacks/starter-kit-basic-scene/sample/Mini Arena/Models/GLB format/stairs.glb": {
+        "bytes": 5244,
+        "sha256": "54a3f12c720f9cb83027b5429e330d7c50578f70771fd1bf9a2e521fe131ca6f"
+      },
+      "libraries/godot/Storepacks/starter-kit-basic-scene/sample/Mini Arena/Models/GLB format/statue.glb": {
+        "bytes": 51012,
+        "sha256": "5ba8ecba963f6b3ec974809e2bf0b615da7e2701cd0efc6a3c0e946efb147397"
+      },
+      "libraries/godot/Storepacks/starter-kit-basic-scene/sample/Mini Arena/Models/GLB format/Textures/colormap.png": {
+        "bytes": 10306,
+        "sha256": "cdc845e1c8704c69d87dbf872c9004b470fc838f4b2830fb7e4fc4a530c80e10"
+      },
+      "libraries/godot/Storepacks/starter-kit-basic-scene/sample/Mini Arena/Models/GLB format/tree.glb": {
+        "bytes": 34164,
+        "sha256": "f8632c9758a78f60aa4ca68bf0e5ac972770167a5608e179293a12552d8fc2ef"
+      },
+      "libraries/godot/Storepacks/starter-kit-basic-scene/sample/Mini Arena/Models/GLB format/trophy.glb": {
+        "bytes": 23752,
+        "sha256": "253f6d5f321ab20f8f505dfe35b7404c98d2d492728e6df5f69dd29e936b8be5"
+      },
+      "libraries/godot/Storepacks/starter-kit-basic-scene/sample/Mini Arena/Models/GLB format/wall-corner.glb": {
+        "bytes": 22476,
+        "sha256": "4dc0e770106a122885f41be0bb4024466a7f58bc29a13f07b6600c4babbeb777"
+      },
+      "libraries/godot/Storepacks/starter-kit-basic-scene/sample/Mini Arena/Models/GLB format/wall-gate.glb": {
+        "bytes": 31064,
+        "sha256": "f70a86344f202b3a8057e3a6ee9cd632ba51a5c16795cfde34cd10e906f14697"
+      },
+      "libraries/godot/Storepacks/starter-kit-basic-scene/sample/Mini Arena/Models/GLB format/wall.glb": {
+        "bytes": 16000,
+        "sha256": "b05ab8645136cc26e761ae2189f660a585dca88c11721771bca3fb4c1f7a807f"
+      },
+      "libraries/godot/Storepacks/starter-kit-basic-scene/sample/Mini Arena/Models/GLB format/weapon-rack.glb": {
+        "bytes": 20056,
+        "sha256": "bb95da3746098e36f3d87a1e1036ca70ead7fe95860191871e02f7c58ff1efe5"
+      },
+      "libraries/godot/Storepacks/starter-kit-basic-scene/sample/Mini Arena/Models/GLB format/weapon-spear.glb": {
+        "bytes": 7152,
+        "sha256": "9634e12abce01a07d40d5156454bfa1123eba72af6449fccf577980e331adbeb"
+      },
+      "libraries/godot/Storepacks/starter-kit-basic-scene/sample/Mini Arena/Models/GLB format/weapon-sword.glb": {
+        "bytes": 9340,
+        "sha256": "e4d2219d954148dd8b04fccc7602726c34eafad58c0dc5a45268155fcf6cc8c4"
+      },
+      "libraries/godot/Storepacks/starter-kit-basic-scene/screenshots/screenshot.png": {
+        "bytes": 340265,
+        "sha256": "f294c7c08a24f5621aac1f0ee451d21b7b9354ddf64dce3cd5c670bced596103"
+      },
+      "libraries/godot/Storepacks/starter-kit-basic-scene/splash-screen.png": {
+        "bytes": 49459,
+        "sha256": "1221eabb0e19bac7722e1f685cd2d350c7dffb3e00554f22367d611f9e995768"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/fonts/license.txt": {
+        "bytes": 4391,
+        "sha256": "31d45880a38de46bc81835329c0c7d964609751e65add92769ea0095ad92c05b"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/fonts/lilita_one_regular.ttf": {
+        "bytes": 26828,
+        "sha256": "4444c23631884f411aa7f2fee35061b1756a9927940c62d2a5572acf470b3ffa"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/icon.png": {
+        "bytes": 13472,
+        "sha256": "c662b09b3cb986395e4ae8853c1f1998669386195a55246349c43004bb7875c4"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/LICENSE.md": {
+        "bytes": 1062,
+        "sha256": "8e99e4045f71bb96d77a1765c815511c63c9f9185bfada2b8917e041ced00754"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/models/building-garage.glb": {
+        "bytes": 19204,
+        "sha256": "7373b558fc9b1e27e60b60ca1ce53000af7e132d7304eeb6d49b47528a3b6806"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/models/building-small-a.glb": {
+        "bytes": 39660,
+        "sha256": "22ce989013bd16b1732e81798e343cf85f947e92b6c93825b18131feded48e07"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/models/building-small-b.glb": {
+        "bytes": 49764,
+        "sha256": "0bc8459045975158524753d6b648ff77e5f91fe8c033bc4886930b6d55543a2b"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/models/building-small-c.glb": {
+        "bytes": 70088,
+        "sha256": "3ea0f46fbed4e0acba7fda365cd968b3f23a6e02b9fee79dd54c99c42ffadf2f"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/models/building-small-d.glb": {
+        "bytes": 39348,
+        "sha256": "0ab476fbd7956cea52e590a8e68e351ce2f6fc04df158aa3f5a76b7744bf37a0"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/models/grass-trees-tall.glb": {
+        "bytes": 47016,
+        "sha256": "d23e3b722453236bf6f4f8922b7bf64f81a7f3f804848a89c4b100ccbf13abef"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/models/grass-trees.glb": {
+        "bytes": 38160,
+        "sha256": "cb06d03cc1c64ca7e7692c0aef3628d8e7cd4afee69093025f9ddd668653a4ce"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/models/grass.glb": {
+        "bytes": 4604,
+        "sha256": "3e3ec91132ad8519967aa2e4c0bedbab2aeed39b5714d66068bb75648ae73a52"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/models/pavement-fountain.glb": {
+        "bytes": 14076,
+        "sha256": "ea2996089e90a79ba13d764106d374486bb8137666cf1cdbaebd1927ef365185"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/models/pavement.glb": {
+        "bytes": 3620,
+        "sha256": "60152776325d436761a13eb0c2ec9368b393bc82cf754b63cab810d79639ade9"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/models/road-corner.glb": {
+        "bytes": 11096,
+        "sha256": "85aec60d66c5084bb658274a1468139a5def1e9e9575c01286ed6c2069916789"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/models/road-intersection.glb": {
+        "bytes": 13140,
+        "sha256": "0212ffe9945b933535503372855c54dee20d54ddfc07e1c72963e67558a14183"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/models/road-split.glb": {
+        "bytes": 9400,
+        "sha256": "31bf582953db8315edfade4ba49d81145a78bda9757b6442dc417e14cc84b5ff"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/models/road-straight-lightposts.glb": {
+        "bytes": 18216,
+        "sha256": "fc5340621fefdd43ab0bbf4bdaa41de9822dc545ce787fbfd92b75ce85d51e62"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/models/road-straight.glb": {
+        "bytes": 6148,
+        "sha256": "008a6305de778439d1a99be78a3e0945c72a9bc9cc0bade1b51a666d5db01d0b"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/models/Textures/colormap.png": {
+        "bytes": 10108,
+        "sha256": "106cf02e0d6dccded6d9f90c2ae6a51eb94c6301645fea159e834c44ed4708a3"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/README.md": {
+        "bytes": 3353,
+        "sha256": "0d6f9a90d2177658b56c47d4cbc4d759b151f8c3a09b24586da450c969de697d"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/screenshots/screenshot.png": {
+        "bytes": 115410,
+        "sha256": "bd95124ffee827ff7f0ea9f86e8a7e92db6920abc8827a4d76d242ad9cd30c08"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/sounds/ambience.ogg": {
+        "bytes": 1197592,
+        "sha256": "35697cbfde073f92df06e828fe2c8676a1f98c07404193e6477ca9202213f80a"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/sounds/placement-a.ogg": {
+        "bytes": 7021,
+        "sha256": "55e3bad35a443c0a7cc3e0079ae2d2aaae89277495e5b7f8a9c29ca312c0585f"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/sounds/placement-b.ogg": {
+        "bytes": 7030,
+        "sha256": "5313810e1bb9705634da0a4f07524a7abbe65015cbad8dc630d32947cf3ecc87"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/sounds/placement-c.ogg": {
+        "bytes": 6773,
+        "sha256": "afff7bb2fdb634c91acb90b6848e752de7eccaaecb3e5dfc5720980ac8608c52"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/sounds/placement-d.ogg": {
+        "bytes": 6762,
+        "sha256": "1d51fb31658bed131ebc3df59e94f8ae6dfc4336a493f60ff052c9bf80de1302"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/sounds/removal-a.ogg": {
+        "bytes": 11203,
+        "sha256": "76301d3fccd52dca0344c63e4b56995eead7e6bc88b430d31497d58c82350f64"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/sounds/removal-b.ogg": {
+        "bytes": 10397,
+        "sha256": "3b83d3870d7c23442b59ec1afd2d19eab15fed8539665b00d8448cf9cd85b68b"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/sounds/removal-c.ogg": {
+        "bytes": 10543,
+        "sha256": "b6f10f86781463c05f3fbe5de29fddbc3e941ebdc76cf3e46e1457d23ae366d9"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/sounds/removal-d.ogg": {
+        "bytes": 10781,
+        "sha256": "c6bfc126f509926ff1a031c9e573e05595c546976221ccf06e80a1b1d5951f86"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/sounds/rotate.ogg": {
+        "bytes": 4350,
+        "sha256": "a155b5c3300477e5a515d795328e8737cd09b2acf887ecd460c32f292cd49f95"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/sounds/toggle.ogg": {
+        "bytes": 4180,
+        "sha256": "5acba303b9adfb15fc3445801ad2501dd2b7ba57917ec797184b98e4b1c6797f"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/splash-screen.png": {
+        "bytes": 48657,
+        "sha256": "1d2ac9f341b2577245eb039330441b2ddda1269497bf23fa7f659d0f9c745415"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/sprites/coin.png": {
+        "bytes": 5062,
+        "sha256": "c1e6c0689e5c67010dd7f24125b1c13b01472b65bda97adbc53c7ae4e0c95e29"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/sprites/instructions.png": {
+        "bytes": 30046,
+        "sha256": "722c14f4aebf3ddbaa1d60a17bfe0dddb66c3ad5b7932a81609ce327f5a8ee95"
+      },
+      "libraries/godot/Storepacks/starter-kit-city-builder/sprites/selector.png": {
+        "bytes": 791,
+        "sha256": "2c2caa8c9cc6ed47d9cc47d37f8a9de98689343f63f432a365517293601d2fc1"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/fonts/license.txt": {
+        "bytes": 4391,
+        "sha256": "31d45880a38de46bc81835329c0c7d964609751e65add92769ea0095ad92c05b"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/fonts/lilita_one_regular.ttf": {
+        "bytes": 26828,
+        "sha256": "4444c23631884f411aa7f2fee35061b1756a9927940c62d2a5572acf470b3ffa"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/icon.png": {
+        "bytes": 12802,
+        "sha256": "970437a50a597459935c49b1061a3eaac1708ea4c3c16a4e981e549a98286888"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/LICENSE.md": {
+        "bytes": 1062,
+        "sha256": "8e99e4045f71bb96d77a1765c815511c63c9f9185bfada2b8917e041ced00754"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/models/blaster-repeater.glb": {
+        "bytes": 66288,
+        "sha256": "e76220e5ad3877d879e70fe21bd5bc76a5988b8682aa5f7976739e71caf70e05"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/models/blaster.glb": {
+        "bytes": 59552,
+        "sha256": "9c2110d94c1bd7e01bfe6827a3d87e14962a1f721d8b300c67bdd36f492140a1"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/models/cloud.glb": {
+        "bytes": 23784,
+        "sha256": "4c667239958ae8950b6bc2f55bdb59814b24fc9f6d8531eb09411150e09c87f2"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/models/enemy-flying.glb": {
+        "bytes": 57828,
+        "sha256": "e4868f6d8cac2a8f728430229789206841ca64727d94de2d808b468e4f182f8c"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/models/grass-small.glb": {
+        "bytes": 9052,
+        "sha256": "8dfe00761fa833daab3192148b9b3d573f2a10aa2eff2c01a8a386dd304e7fda"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/models/grass.glb": {
+        "bytes": 9032,
+        "sha256": "8e11283ca11894860a4dcb8f523165eda5de39f68fda43d892efc3a3d3eb567e"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/models/platform-large-grass.glb": {
+        "bytes": 17076,
+        "sha256": "19ee4b9e745f757d87d584094433e3f4d86be958bcd7eeba586874f088d2697b"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/models/platform.glb": {
+        "bytes": 17064,
+        "sha256": "6eac72ffbda64b4414833eb49d3b160fddf169c2caccca237a07e15a20731764"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/models/Textures/colormap.png": {
+        "bytes": 9265,
+        "sha256": "a20683dde0ed575bf6242d68934743ccf954b28f1fc3af9ad781c94b08188f8e"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/models/wall-high.glb": {
+        "bytes": 20492,
+        "sha256": "946a0f875bd515323afd883553729a29ac764b405e382bf9a30d6527dac74589"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/models/wall-low.glb": {
+        "bytes": 17456,
+        "sha256": "c42c89dead3835fde97d1ede232bf1a69d297cd41e1d6bfe7e25c87b233a2ec0"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/README.md": {
+        "bytes": 2219,
+        "sha256": "69d77c39c3c05692b6a0ddbc626615d403421ab3c7b884b0a5ad4ae90368c02a"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/screenshots/screenshot.png": {
+        "bytes": 287851,
+        "sha256": "79dabce87b75f47925d0b279cb399cd010d787f8c35c6176101275154347026c"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/sounds/blaster.ogg": {
+        "bytes": 14032,
+        "sha256": "9ddb14d878e6af60941f7e7f7c97563c16b1c6cb1471658bb5211fcde1897783"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/sounds/blaster_repeater.ogg": {
+        "bytes": 13024,
+        "sha256": "cba57117005b2ebe355dc67c2c72f92ba390a24a89ef28facf23814779d0cb0d"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/sounds/enemy_attack.ogg": {
+        "bytes": 8989,
+        "sha256": "fdbd0e559acd5c01122f47cac2fda1ed24460a2bc130aeec91734ab67acb0411"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/sounds/enemy_destroy.ogg": {
+        "bytes": 17737,
+        "sha256": "3205e84c18ab40eabdb70fa8a779489b666f1e452e3815b3c2b3b71fb418d006"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/sounds/enemy_hurt.ogg": {
+        "bytes": 6135,
+        "sha256": "59e4ed89a582a03e96086ce031ae30b46630d371fc02d2c566059bd4e0d1dab8"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/sounds/jump_a.ogg": {
+        "bytes": 8611,
+        "sha256": "8aba76c0bedcbb0eed297d1617500b48fefc674272b168b3f06418a2ab0a940b"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/sounds/jump_b.ogg": {
+        "bytes": 9119,
+        "sha256": "47e6e32edfebfb884b9dfd6116dccf0cda81af09bd36009022cf99464837e59c"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/sounds/jump_c.ogg": {
+        "bytes": 8270,
+        "sha256": "3e854bd28b41b4e8e21a1e3e84ac2325a893971969a2e3b63edf26b44d3b1e2f"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/sounds/land.ogg": {
+        "bytes": 5885,
+        "sha256": "145a1c17125dc4d344ac135bc5073e35ea12e19700ca30ee6e1e477010b4dca0"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/sounds/walking.ogg": {
+        "bytes": 53585,
+        "sha256": "51d44e4ce2e06607f7be1bb7fe60d7630c78fdbcd608e7c65d5a8910cc88680c"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/sounds/weapon_change.ogg": {
+        "bytes": 11694,
+        "sha256": "0b39e0f0d733cae3c44a838d67ab8c8510cf3b245016e398a7eb9ab13cda1449"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/splash-screen.png": {
+        "bytes": 51327,
+        "sha256": "97cd19023c79533704a1d7351b59013ea4de44fadd205d8e199aa571923b5e09"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/sprites/blob_shadow.png": {
+        "bytes": 15168,
+        "sha256": "a8866d755bac9f3115439d362a56050cd1b9a1b57d2d5cffc6f9afaf66908c3e"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/sprites/burst.png": {
+        "bytes": 6292,
+        "sha256": "7f9ff158ca312b8366f3fa07e487f47a9830e9d67f8a6e45932d1361c59af9a0"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/sprites/crosshair-repeater.png": {
+        "bytes": 3165,
+        "sha256": "bea7d27ead2f058017fd38cee5a5b7cde9e2a4f5da0ad7469e9b789d3bb528b1"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/sprites/crosshair.png": {
+        "bytes": 3512,
+        "sha256": "ff56263fad0c1b54bcbe9ac84b2fe0432b336ccb069701d525a34f73ccae7e3d"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/sprites/hit.png": {
+        "bytes": 3808,
+        "sha256": "bac5f33cd4fc16a3e29d9e91ab28e5d2f742c32ffe484a62e789e6b350fdffc0"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooter/sprites/skybox.png": {
+        "bytes": 3883611,
+        "sha256": "307aa359540eb50fb931bbb04ad16d4ba184e019df0a957b7162b31c858e1103"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/fonts/license.txt": {
+        "bytes": 4391,
+        "sha256": "31d45880a38de46bc81835329c0c7d964609751e65add92769ea0095ad92c05b"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/fonts/lilita_one_regular.ttf": {
+        "bytes": 26828,
+        "sha256": "4444c23631884f411aa7f2fee35061b1756a9927940c62d2a5572acf470b3ffa"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/icon.png": {
+        "bytes": 12802,
+        "sha256": "970437a50a597459935c49b1061a3eaac1708ea4c3c16a4e981e549a98286888"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/LICENSE.md": {
+        "bytes": 1062,
+        "sha256": "8e99e4045f71bb96d77a1765c815511c63c9f9185bfada2b8917e041ced00754"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/models/blaster-repeater.glb": {
+        "bytes": 66288,
+        "sha256": "e76220e5ad3877d879e70fe21bd5bc76a5988b8682aa5f7976739e71caf70e05"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/models/blaster.glb": {
+        "bytes": 59552,
+        "sha256": "9c2110d94c1bd7e01bfe6827a3d87e14962a1f721d8b300c67bdd36f492140a1"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/models/cloud.glb": {
+        "bytes": 23784,
+        "sha256": "4c667239958ae8950b6bc2f55bdb59814b24fc9f6d8531eb09411150e09c87f2"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/models/enemy-flying.glb": {
+        "bytes": 57828,
+        "sha256": "e4868f6d8cac2a8f728430229789206841ca64727d94de2d808b468e4f182f8c"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/models/grass-small.glb": {
+        "bytes": 9052,
+        "sha256": "8dfe00761fa833daab3192148b9b3d573f2a10aa2eff2c01a8a386dd304e7fda"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/models/grass.glb": {
+        "bytes": 9032,
+        "sha256": "8e11283ca11894860a4dcb8f523165eda5de39f68fda43d892efc3a3d3eb567e"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/models/platform-large-grass.glb": {
+        "bytes": 17076,
+        "sha256": "19ee4b9e745f757d87d584094433e3f4d86be958bcd7eeba586874f088d2697b"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/models/platform.glb": {
+        "bytes": 17064,
+        "sha256": "6eac72ffbda64b4414833eb49d3b160fddf169c2caccca237a07e15a20731764"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/models/Textures/colormap.png": {
+        "bytes": 9265,
+        "sha256": "a20683dde0ed575bf6242d68934743ccf954b28f1fc3af9ad781c94b08188f8e"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/models/wall-high.glb": {
+        "bytes": 20492,
+        "sha256": "946a0f875bd515323afd883553729a29ac764b405e382bf9a30d6527dac74589"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/models/wall-low.glb": {
+        "bytes": 17456,
+        "sha256": "c42c89dead3835fde97d1ede232bf1a69d297cd41e1d6bfe7e25c87b233a2ec0"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/README.md": {
+        "bytes": 2219,
+        "sha256": "69d77c39c3c05692b6a0ddbc626615d403421ab3c7b884b0a5ad4ae90368c02a"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/screenshots/screenshot.png": {
+        "bytes": 287851,
+        "sha256": "79dabce87b75f47925d0b279cb399cd010d787f8c35c6176101275154347026c"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/sounds/blaster.ogg": {
+        "bytes": 14032,
+        "sha256": "9ddb14d878e6af60941f7e7f7c97563c16b1c6cb1471658bb5211fcde1897783"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/sounds/blaster_repeater.ogg": {
+        "bytes": 13024,
+        "sha256": "cba57117005b2ebe355dc67c2c72f92ba390a24a89ef28facf23814779d0cb0d"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/sounds/enemy_attack.ogg": {
+        "bytes": 8989,
+        "sha256": "fdbd0e559acd5c01122f47cac2fda1ed24460a2bc130aeec91734ab67acb0411"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/sounds/enemy_destroy.ogg": {
+        "bytes": 17737,
+        "sha256": "3205e84c18ab40eabdb70fa8a779489b666f1e452e3815b3c2b3b71fb418d006"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/sounds/enemy_hurt.ogg": {
+        "bytes": 6135,
+        "sha256": "59e4ed89a582a03e96086ce031ae30b46630d371fc02d2c566059bd4e0d1dab8"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/sounds/jump_a.ogg": {
+        "bytes": 8611,
+        "sha256": "8aba76c0bedcbb0eed297d1617500b48fefc674272b168b3f06418a2ab0a940b"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/sounds/jump_b.ogg": {
+        "bytes": 9119,
+        "sha256": "47e6e32edfebfb884b9dfd6116dccf0cda81af09bd36009022cf99464837e59c"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/sounds/jump_c.ogg": {
+        "bytes": 8270,
+        "sha256": "3e854bd28b41b4e8e21a1e3e84ac2325a893971969a2e3b63edf26b44d3b1e2f"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/sounds/land.ogg": {
+        "bytes": 5885,
+        "sha256": "145a1c17125dc4d344ac135bc5073e35ea12e19700ca30ee6e1e477010b4dca0"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/sounds/walking.ogg": {
+        "bytes": 53585,
+        "sha256": "51d44e4ce2e06607f7be1bb7fe60d7630c78fdbcd608e7c65d5a8910cc88680c"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/sounds/weapon_change.ogg": {
+        "bytes": 11694,
+        "sha256": "0b39e0f0d733cae3c44a838d67ab8c8510cf3b245016e398a7eb9ab13cda1449"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/splash-screen.png": {
+        "bytes": 51327,
+        "sha256": "97cd19023c79533704a1d7351b59013ea4de44fadd205d8e199aa571923b5e09"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/sprites/blob_shadow.png": {
+        "bytes": 15168,
+        "sha256": "a8866d755bac9f3115439d362a56050cd1b9a1b57d2d5cffc6f9afaf66908c3e"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/sprites/burst.png": {
+        "bytes": 6292,
+        "sha256": "7f9ff158ca312b8366f3fa07e487f47a9830e9d67f8a6e45932d1361c59af9a0"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/sprites/crosshair-repeater.png": {
+        "bytes": 3165,
+        "sha256": "bea7d27ead2f058017fd38cee5a5b7cde9e2a4f5da0ad7469e9b789d3bb528b1"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/sprites/crosshair.png": {
+        "bytes": 3512,
+        "sha256": "ff56263fad0c1b54bcbe9ac84b2fe0432b336ccb069701d525a34f73ccae7e3d"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/sprites/hit.png": {
+        "bytes": 3808,
+        "sha256": "bac5f33cd4fc16a3e29d9e91ab28e5d2f742c32ffe484a62e789e6b350fdffc0"
+      },
+      "libraries/godot/Storepacks/starter-kit-first-person-shooterx/sprites/skybox.png": {
+        "bytes": 3883611,
+        "sha256": "307aa359540eb50fb931bbb04ad16d4ba184e019df0a957b7162b31c858e1103"
+      }
+    }
+  }
+}
