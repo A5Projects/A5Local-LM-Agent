@@ -1,0 +1,20 @@
+[
+  {"text":"<think>Consider it.</think>Done.","thinking":"Consider it.","answer":"Done."},
+  {"text":"<thinking>Still working","thinking":"Still working","answer":""},
+  {"text":"<think>Explain `</think>` and `<think>` here.</think>Use `<think>` literally.","thinking":"Explain `</think>` and `<think>` here.","answer":"Use `<think>` literally."},
+  {"text":"<think>The string is \"</think>\" and the second is '</think>'.</think>Done.","thinking":"The string is \"</think>\" and the second is '</think>'.","answer":"Done."},
+  {"text":"<think>Don't stop here.\n```html\n</think>\n```\nNow finish.</think>Done.","thinking":"Don't stop here.\n```html\n</think>\n```\nNow finish.","answer":"Done."},
+  {"text":"<think>Code:\n~~~html\n</think>\n~~~\nFinished.</think>Done.","thinking":"Code:\n~~~html\n</think>\n~~~\nFinished.","answer":"Done."},
+  {"text":"Use `<think>reason</think>` in this example.","thinking":"","answer":"Use `<think>reason</think>` in this example."},
+  {"text":"```html\n<think>literal</think>\n```","thinking":"","answer":"```html\n<think>literal</think>\n```"},
+  {"text":"Use <think> as the opening tag.","thinking":"","answer":"Use <think> as the opening tag."},
+  {"text":"Reasoning: is just a label.","thinking":"","answer":"Reasoning: is just a label."},
+  {"text":"\"<think>\" is a string.","thinking":"","answer":"\"<think>\" is a string."},
+  {"text":"``<think>`` and ``</think>`` are examples.","thinking":"","answer":"``<think>`` and ``</think>`` are examples."},
+  {"text":"<|channel|>analysis Consider `<|channel|>final` as data.<|channel|>final Answer.","thinking":"Consider `<|channel|>final` as data.","answer":"Answer."},
+  {"text":"Explain `<|channel|>final` in a guide.","thinking":"","answer":"Explain `<|channel|>final` in a guide."},
+  {"text":"Legacy reasoning.\n</think>\nAnswer.","thinking":"Legacy reasoning.","answer":"Answer."},
+  {"text":"Discuss </think> inside a sentence.","thinking":"","answer":"Discuss </think> inside a sentence."},
+  {"text":"<think>Unfinished `</think> example","thinking":"Unfinished `</think> example","answer":""},
+  {"text":"<think>Escaped \\</think> marker.</think>Answer.","thinking":"Escaped \\</think> marker.","answer":"Answer."}
+]

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sandboxed Browser</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="browser-dashboard-body">
+    <main class="browser-dashboard">
+      <header class="browser-dashboard-head">
+        <div>
+          <div class="dashboard-kicker">Sandboxed browser</div>
+          <h1 id="dashboardTitle">Browser closed</h1>
+          <div id="dashboardUrl" class="browser-url">No active page</div>
+        </div>
+        <div class="dashboard-head-actions">
+          <span id="dashboardPolicy" class="status-pill">Local only</span>
+          <label class="inline-check"><input id="dashboardKeepOpen" type="checkbox" /> Keep open</label>
+          <button id="dashboardClose" class="danger-button" type="button">Close session</button>
+        </div>
+      </header>
+      <section class="dashboard-address-row">
+        <input id="dashboardAddress" type="url" placeholder="https://example.com or http://localhost:3000" />
+        <button id="dashboardOpen" class="primary-button" type="button">Open</button>
+        <button id="dashboardBack" class="secondary-button" type="button">Back</button>
+        <button id="dashboardReload" class="secondary-button" type="button">Reload</button>
+        <button id="dashboardObserve" class="secondary-button" type="button">Observe</button>
+        <button id="dashboardFullPage" class="secondary-button" type="button">Full page</button>
+        <button id="dashboardSystemOpen" class="secondary-button" type="button" disabled title="Open current URL in your normal system browser, outside the agent browser session">System browser</button>
+      </section>
+      <div id="dashboardError" class="settings-warning hidden"></div>
+      <div id="dashboardManual"></div>
+      <div class="browser-dashboard-grid">
+        <section class="dashboard-viewport">
+          <div id="dashboardEmpty" class="empty-state">No browser screenshot yet.</div>
+          <img id="dashboardScreenshot" class="browser-screenshot hidden" alt="Current sandboxed browser viewport" />
+        </section>
+        <aside class="dashboard-sidebar">
+          <section class="browser-section">
+            <h3>Tabs</h3>
+            <div id="dashboardTabs" class="browser-list"></div>
+          </section>
+          <section class="browser-section">
+            <div class="browser-section-head"><h3>Bookmarks</h3><button id="dashboardAddBookmark" class="secondary-button compact-button" type="button">Add current</button></div>
+            <div id="dashboardBookmarks" class="browser-list"></div>
+          </section>
+          <section class="browser-section">
+            <h3>Downloads</h3>
+            <div id="dashboardDownloads" class="browser-list"></div>
+          </section>
+          <details class="browser-log-section" open>
+            <summary>Actions and errors</summary>
+            <pre id="dashboardLog" class="tool-log"></pre>
+          </details>
+        </aside>
+      </div>
+    </main>
+    <script src="/browser-manual.js?v=1"></script>
+    <script src="/browser.js?v=3"></script>
+  </body>
+</html>

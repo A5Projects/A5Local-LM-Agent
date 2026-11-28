@@ -1,0 +1,2 @@
+# The updater compares exact file bytes against the Windows release manifest.
+* -text

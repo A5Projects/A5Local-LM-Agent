@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Managed Images - Local LM Agent</title>
+    <link rel="stylesheet" href="/styles.css?v=54" />
+  </head>
+  <body class="image-dashboard-body">
+    <main class="image-dashboard">
+      <header class="image-dashboard-head">
+        <div class="image-dashboard-identity">
+          <span class="dashboard-kicker">Managed folder</span>
+          <strong id="viewerTitle">Images</strong>
+          <span id="viewerPath" class="browser-url">No active session</span>
+        </div>
+        <div class="dashboard-head-actions">
+          <select id="viewerSessionSelect" title="Managed image session"></select>
+          <button id="viewerRescan" class="icon-button small" type="button" title="Rescan folder" aria-label="Rescan folder">
+            <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.34 5.66"/><path d="M20 4v7h-7"/></svg>
+          </button>
+          <a id="viewerBackToApp" class="icon-button small browser-dashboard-link" title="Back to app" aria-label="Back to app">
+            <svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          </a>
+          <div class="images-artifact-links image-dashboard-artifacts">
+            <a id="viewerManifestJson" target="_blank" rel="noopener">JSON</a>
+            <a id="viewerManifestCsv" target="_blank" rel="noopener">CSV</a>
+          </div>
+        </div>
+        <div id="viewerCounts" class="image-count-grid"></div>
+      </header>
+
+      <div id="viewerEmpty" class="empty-state image-viewer-empty">This chat has no managed image session.</div>
+      <div id="viewerContent" class="hidden">
+        <div class="image-dashboard-grid">
+          <section class="image-manifest-pane" aria-label="Image manifest">
+            <div class="images-toolbar">
+              <select id="viewerFilter" title="Filter manifest">
+                <option value="">All images</option>
+                <option value="pending">Pending</option>
+                <option value="active">Active</option>
+                <option value="complete">Completed</option>
+                <option value="missing">Missing captions</option>
+                <option value="skipped">Skipped</option>
+                <option value="conflict">Conflicts</option>
+                <option value="error">Errors</option>
+              </select>
+              <button id="viewerSheet" class="secondary-button compact-button" type="button">Contact sheet</button>
+            </div>
+            <div id="viewerGallery" class="image-gallery image-dashboard-gallery"></div>
+            <div class="image-pagination">
+              <button id="viewerPagePrevious" class="icon-button small" type="button" title="Previous manifest page" aria-label="Previous manifest page"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <span id="viewerPageLabel">1 / 1</span>
+              <button id="viewerPageNext" class="icon-button small" type="button" title="Next manifest page" aria-label="Next manifest page"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+            </div>
+          </section>
+
+          <div id="viewerManifestResizer" class="image-dashboard-resizer" role="separator" aria-orientation="vertical" aria-label="Resize image list" tabindex="0"></div>
+
+          <section class="image-view-pane" aria-label="Original image preview">
+            <div class="image-inspector-stage image-dashboard-stage">
+              <img id="viewerImage" alt="Selected workspace image" />
+              <div id="viewerPlaceholder" class="empty-state">Select an image</div>
+            </div>
+            <div class="image-navigation">
+              <button id="viewerPrevious" class="secondary-button compact-button" type="button">Previous</button>
+              <button id="viewerFit" class="secondary-button compact-button active" type="button">Fit</button>
+              <button id="viewerActual" class="secondary-button compact-button" type="button">100%</button>
+              <button id="viewerNext" class="secondary-button compact-button" type="button">Next</button>
+            </div>
+            <div id="viewerMetadata" class="image-metadata"></div>
+          </section>
+
+          <div id="viewerCaptionResizer" class="image-dashboard-resizer" role="separator" aria-orientation="vertical" aria-label="Resize caption pane" tabindex="0"></div>
+
+          <aside class="image-caption-pane">
+            <label id="viewerCaptionLabel" class="image-caption-editor">
+              Matching caption sidecar
+              <textarea id="viewerCaption" rows="8" placeholder="No caption yet"></textarea>
+            </label>
+            <div id="viewerStatus" class="image-viewer-status"></div>
+            <div class="image-caption-actions">
+              <button id="viewerSaveCaption" class="primary-button compact-button" type="button">Save</button>
+              <button id="viewerCloseSession" class="danger-button compact-button" type="button">Close session</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <script src="/images.js?v=50"></script>
+  </body>
+</html>

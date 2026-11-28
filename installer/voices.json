@@ -1,0 +1,134 @@
+{
+  "phonon": {
+    "hub/models--gradium--phonon-31m-en/snapshots/8f7a37c94a4c58b04c8287300c53f11d2e208eae/config.json": [
+      "b5d0f88353638370d94035b7d73d7d6577c0554d78f8d7ecfd40490aae39ae85",
+      4634
+    ],
+    "hub/models--gradium--phonon-31m-en/snapshots/8f7a37c94a4c58b04c8287300c53f11d2e208eae/default-voice.safetensors": [
+      "dc537478eaadc1a5257fcda2e3501ab81e14c111a5d95a5838f350db2afd0f1a",
+      256136
+    ],
+    "hub/models--gradium--phonon-31m-en/snapshots/8f7a37c94a4c58b04c8287300c53f11d2e208eae/generation_config.json": [
+      "ffb086e8f531b10a43bfd17a56069f90b649171a55aae98b5e9a28c8411cffc0",
+      220
+    ],
+    "hub/models--gradium--phonon-31m-en/snapshots/8f7a37c94a4c58b04c8287300c53f11d2e208eae/LICENSE": [
+      "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      11357
+    ],
+    "hub/models--gradium--phonon-31m-en/snapshots/8f7a37c94a4c58b04c8287300c53f11d2e208eae/model.q8.gguf": [
+      "a7d9aad2cd6dc66473f24a08bc6d2939030ef4d751ef82349361fbef3272dbae",
+      64512352
+    ],
+    "hub/models--gradium--phonon-31m-en/snapshots/8f7a37c94a4c58b04c8287300c53f11d2e208eae/processor_config.json": [
+      "1ba08d75f0aba95fb494e8264e65e6b3e6b0b50981e1d49f183cb70eed58cfee",
+      747
+    ],
+    "hub/models--gradium--phonon-31m-en/snapshots/8f7a37c94a4c58b04c8287300c53f11d2e208eae/README.md": [
+      "fc04467c0e5560e89cd5bbded052e9b7f6c23e2abcdd03a32a3a07a27a7ea3ed",
+      10478
+    ],
+    "hub/models--gradium--phonon-31m-en/snapshots/8f7a37c94a4c58b04c8287300c53f11d2e208eae/tokenizer.json": [
+      "691a00068fa7b989f2f3e5ae5daa2d1a5bb319f2d5360deafcfb19a8bb6e7936",
+      277967
+    ],
+    "hub/models--gradium--phonon-31m-en/snapshots/8f7a37c94a4c58b04c8287300c53f11d2e208eae/tokenizer.model": [
+      "82e4572006d64d483317074c22c368e87779640b6f3a9dcd07b7caae32b030ce",
+      65045
+    ],
+    "hub/models--gradium--phonon-31m-en/snapshots/8f7a37c94a4c58b04c8287300c53f11d2e208eae/tokenizer_config.json": [
+      "17d12cf8dee2891506648bb1d5657e26fb165263686d0e2ef311513488d6446f",
+      575
+    ],
+    "LICENSE-APACHE": [
+      "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+      11558
+    ],
+    "LICENSE-MIT": [
+      "36516aefdc84c5d5a1e7485425913a22dbda69eb1930c5e84d6ae4972b5194b9",
+      1046
+    ],
+    "ptts.exe": [
+      "1bb9c7287d5c7c8d3eff0bacdba812c2c472bec5cbe4d84409d5305a15316108",
+      21501440
+    ]
+  },
+  "scylla": {
+    "litert/assets/fixed_references.json": [
+      "f227c55cab5f6b8cffa33c3dd743e69b26c7e446be5b9cd9a286095cabaa249e",
+      1555673
+    ],
+    "litert/assets/g2p/export_config.json": [
+      "0ec5ea81f346521f3a5c9c4a90b939c6b5143b1a11cc5e74b9902969db56e568",
+      928
+    ],
+    "litert/assets/g2p/language_map.json": [
+      "b3db2048b492799f8746b43001e0f7411eb5d359e17cabc6bfce4a7bccbfdd99",
+      844
+    ],
+    "litert/assets/g2p/normalization.json": [
+      "f9ca4fe4e4eca5e02b6f2874f5da6ede8b44b25c71c3c6ac00f96d7397024de6",
+      1090
+    ],
+    "litert/assets/g2p/phoneme_dict.json": [
+      "9cfb40b2fd31d7a32351c33f90230062554a4dc0a44e89f722de211d42ed1875",
+      93
+    ],
+    "litert/assets/g2p/pronunciation_overrides.json": [
+      "a1f311379b76cb44719a2242a93a4046ff5f344cdac613374288234c2817eb59",
+      80
+    ],
+    "litert/assets/g2p/tokenizer.json": [
+      "4843d57a422b0a6045bbc6fc9a99afa329126a6742ff95ebcefcda660f3ee474",
+      7769
+    ],
+    "litert/assets/languages.json": [
+      "f2af2233d0a1c0dbb6e6236fd57592d12da84262fdd1a336ead1ee83a657e2ae",
+      289
+    ],
+    "litert/assets/phone_vocab.json": [
+      "83e6457a69948edbd9a94b404c22fd408c263eb0d0b5acaafa4926e994587721",
+      1793
+    ],
+    "litert/assets/voices.json": [
+      "64b1b317b859e8b98d2802ecc2ff5be7edfcb82d4c641a4aa4a5a4d18fc4841b",
+      613
+    ],
+    "litert/litert/duration_predictor.tflite": [
+      "2d787f7f6b307c8658d71bab269ce168509156b36468c6def37b007c0afe0f4d",
+      13195440
+    ],
+    "litert/litert/g2p.tflite": [
+      "557127105fed3041845d7bd1e36d6aeea66ecb9e329fa29eb8d0d048b4c0fad9",
+      33979216
+    ],
+    "litert/litert/pitch_context_encoder.tflite": [
+      "0dbd88f128a4d3df4d0c018849292da6da26aace6422e80c8ea19eaa275fd877",
+      4872368
+    ],
+    "litert/litert/pitch_estimator.tflite": [
+      "752d6ebb8ebdf53036eb407a0fadaec14a2571e506918ff0ec28006dbc764cca",
+      38435904
+    ],
+    "litert/litert/vector_context_encoder.tflite": [
+      "e49814e642a75de994b311f7b6583d375ced216afef89e0f3195e6b25efe5724",
+      8189632
+    ],
+    "litert/litert/vector_estimator.tflite": [
+      "23852ad48fd9823335c762c9ff5516d464a34fc2b1d0deaccd3ff4725525ca68",
+      95322672
+    ],
+    "litert/litert/vocoder.tflite": [
+      "d4fff14f8ac9078fd7df504340562147229ec14a69779231861ba76ee732982d",
+      44716640
+    ],
+    "litert/litert/vocoder_bigvgan.tflite": [
+      "96fc6a8605de6cd46f0de92550158946d7efb682c23d7c1aef8832bb064b197a",
+      252660000
+    ],
+    "litert/manifest.json": [
+      "06d5e10d993b0db904ca0be662376e2d12600a9b5981666d5b6c92c7e4a0d80d",
+      51535
+    ]
+  }
+}
