@@ -4,6 +4,9 @@ A Windows desktop workflow for using a local language model to work on files. A 
 
 **Intended use:** one person working interactively on their own machine. This is not a production agent harness, a multi-user service or a security boundary for hostile workloads. Keep the control API on loopback, review proposed actions and keep independent backups. Enabling trusted script execution or live Blender control gives code access under your Windows account.
 
+<img width="1200" height="700" alt="image" src="https://github.com/user-attachments/assets/318e65e1-dab8-483e-aa36-d9749f413ea9" />
+
+
 ## Overview
 
 | Area | What it does |
